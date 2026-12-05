@@ -59,6 +59,18 @@ jobs:
             fi
             cd ..; echo "$setup exit $(cat out/$setup.exit)"
           done
+      - name: Summary
+        if: always()
+        run: |
+          {
+            b=$(cat out/baseline.exit 2>/dev/null || echo "-")
+            row="| ${{ matrix.item.repo }} | ${{ matrix.item.tier }} | baseline=$b"
+            for f in out/*.exit; do s=$(basename "$f" .exit); [ "$s" = baseline ] || row="$row · $s=$(cat "$f")"; done
+            echo "RESULT $row |"
+            echo "<details><summary>baseline log tail</summary>"; echo; echo '```'; tail -n 25 out/baseline.log 2>/dev/null; echo '```'; echo "</details>"
+            for f in out/*.log; do s=$(basename "$f" .log); [ "$s" = baseline ] && continue
+              echo "<details><summary>$s log tail</summary>"; echo; echo '```'; tail -n 25 "$f"; echo '```'; echo "</details>"; done
+          } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: logs-${{ matrix.item.slug }}

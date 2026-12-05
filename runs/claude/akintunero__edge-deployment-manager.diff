@@ -1,0 +1,348 @@
+diff --git a/src/command_envelope.py b/src/command_envelope.py
+index 7665201..415ffca 100644
+--- a/src/command_envelope.py
++++ b/src/command_envelope.py
+@@ -22,9 +22,15 @@ ALLOWED_TOP_LEVEL_KEYS: FrozenSet[str] = frozenset(
+         "action",
+         "params",
+         "signature",
++        # Optional ML-DSA-65 half of a hybrid signature. Agents must run this version before the
++        # control plane starts sending it, because older agents reject unknown top-level keys.
++        "pq_signature",
+     }
+ )
+ 
++# Allowed but not required: envelopes without them (every pre-hybrid command) stay valid.
++OPTIONAL_TOP_LEVEL_KEYS: FrozenSet[str] = frozenset({"pq_signature"})
++
+ ALLOWED_ACTIONS: FrozenSet[str] = frozenset({"deploy"})
+ ALLOWED_DEPLOY_PARAM_KEYS: FrozenSet[str] = frozenset(
+     {
+@@ -68,6 +74,7 @@ class CommandEnvelope:
+     params: Dict[str, Any]
+     signature: str
+     raw: Dict[str, Any]
++    pq_signature: str = ""
+ 
+ 
+ def parse_command_payload(payload: str) -> CommandEnvelope:
+@@ -87,7 +94,7 @@ def parse_command_payload(payload: str) -> CommandEnvelope:
+     if unknown_keys:
+         raise CommandValidationError(f"unknown envelope fields: {', '.join(sorted(unknown_keys))}")
+ 
+-    missing = ALLOWED_TOP_LEVEL_KEYS - set(data.keys())
++    missing = (ALLOWED_TOP_LEVEL_KEYS - OPTIONAL_TOP_LEVEL_KEYS) - set(data.keys())
+     if missing:
+         raise CommandValidationError(f"missing required envelope fields: {', '.join(sorted(missing))}")
+ 
+@@ -116,6 +123,9 @@ def parse_command_payload(payload: str) -> CommandEnvelope:
+         raise CommandValidationError(f"unsupported action: {action}")
+ 
+     signature = _require_str(data, "signature")
++    pq_signature = data.get("pq_signature", "")
++    if not isinstance(pq_signature, str):
++        raise CommandValidationError("pq_signature must be a string")
+     params = data["params"]
+     if not isinstance(params, dict):
+         raise CommandValidationError("params must be an object")
+@@ -133,12 +143,19 @@ def parse_command_payload(payload: str) -> CommandEnvelope:
+         params=dict(params),
+         signature=signature,
+         raw=dict(data),
++        pq_signature=pq_signature,
+     )
+ 
+ 
+ def canonical_signing_bytes(envelope: Mapping[str, Any]) -> bytes:
+-    """Return canonical bytes used for Ed25519 signatures."""
+-    signing_body = {key: envelope[key] for key in sorted(envelope) if key != "signature"}
++    """Return canonical bytes covered by both the Ed25519 and the ML-DSA-65 signature.
++
++    Both signature fields are excluded, so envelopes that never had a pq_signature produce
++    exactly the same bytes as before (old signatures keep verifying).
++    """
++    signing_body = {
++        key: envelope[key] for key in sorted(envelope) if key not in ("signature", "pq_signature")
++    }
+     return json.dumps(signing_body, sort_keys=True, separators=(",", ":")).encode("utf-8")
+ 
+ 
+diff --git a/src/command_security.py b/src/command_security.py
+index 2366cbb..7d6798d 100644
+--- a/src/command_security.py
++++ b/src/command_security.py
+@@ -15,6 +15,11 @@ from typing import Any, Dict, Optional
+ from cryptography.exceptions import InvalidSignature
+ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+ 
++try:  # ML-DSA (FIPS 204) needs cryptography >= 46 built against OpenSSL >= 3.5
++    from cryptography.hazmat.primitives.asymmetric.mldsa import MLDSA65PrivateKey, MLDSA65PublicKey
++except ImportError:  # pragma: no cover - depends on the installed cryptography
++    MLDSA65PrivateKey = MLDSA65PublicKey = None
++
+ from .command_envelope import (
+     ENVELOPE_VERSION,
+     CommandEnvelope,
+@@ -32,6 +37,9 @@ logger = logging.getLogger(__name__)
+ class TrustedSigner:
+     issuer: str
+     public_key: Ed25519PublicKey
++    # When set, this issuer is in hybrid mode: every command must carry a valid ML-DSA-65
++    # pq_signature as well, so stripping it (downgrade to Ed25519 only) is rejected.
++    pq_public_key: Optional[Any] = None
+ 
+ 
+ class CommandVerifier:
+@@ -91,6 +99,18 @@ class CommandVerifier:
+         except InvalidSignature as exc:
+             raise CommandValidationError("invalid command signature") from exc
+ 
++        if signer.pq_public_key is not None:
++            if not envelope.pq_signature:
++                raise CommandValidationError("post-quantum signature required for this issuer")
++            try:
++                pq_signature = base64.b64decode(envelope.pq_signature, validate=True)
++            except Exception as exc:
++                raise CommandValidationError("pq_signature must be base64-encoded") from exc
++            try:
++                signer.pq_public_key.verify(pq_signature, message)
++            except InvalidSignature as exc:
++                raise CommandValidationError("invalid post-quantum command signature") from exc
++
+     def _authorize(self, envelope: CommandEnvelope) -> None:
+         allowed_actions = self._policy.get("allowed_actions", ["deploy"])
+         if envelope.action not in allowed_actions:
+@@ -130,7 +150,19 @@ class CommandVerifier:
+ 
+             public_key_bytes = bytes.fromhex(public_key_hex)
+             public_key = Ed25519PublicKey.from_public_bytes(public_key_bytes)
+-            trusted[issuer] = TrustedSigner(issuer=issuer, public_key=public_key)
++
++            pq_public_key = None
++            pq_public_key_hex = str(entry.get("pq_public_key_hex", "")).strip()
++            if pq_public_key_hex:
++                if MLDSA65PublicKey is None:
++                    raise ValueError(
++                        "pq_public_key_hex needs cryptography >= 46 with OpenSSL >= 3.5 (ML-DSA)"
++                    )
++                pq_public_key = MLDSA65PublicKey.from_public_bytes(bytes.fromhex(pq_public_key_hex))
++
++            trusted[issuer] = TrustedSigner(
++                issuer=issuer, public_key=public_key, pq_public_key=pq_public_key
++            )
+ 
+         return trusted
+ 
+@@ -146,15 +178,28 @@ def build_command_verifier(config: Dict[str, Any]) -> Optional[CommandVerifier]:
+ def sign_command_envelope(
+     envelope: Dict[str, Any],
+     private_key_hex: str,
++    pq_private_key_hex: Optional[str] = None,
+ ) -> Dict[str, Any]:
+-    """Sign a command envelope (utility for control-plane tooling and tests)."""
++    """Sign a command envelope (utility for control-plane tooling and tests).
++
++    With pq_private_key_hex (the 32-byte ML-DSA-65 seed, hex) the envelope also gets a
++    pq_signature over the same canonical bytes, making it a hybrid Ed25519 + ML-DSA-65 command.
++    """
+     from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+ 
+-    signing_body = {key: envelope[key] for key in envelope if key != "signature"}
++    signing_body = {
++        key: envelope[key] for key in envelope if key not in ("signature", "pq_signature")
++    }
++    message = canonical_signing_bytes(signing_body)
+     private_key = Ed25519PrivateKey.from_private_bytes(bytes.fromhex(private_key_hex))
+-    signature = private_key.sign(canonical_signing_bytes(signing_body))
+     signed = dict(envelope)
+-    signed["signature"] = base64.b64encode(signature).decode("ascii")
++    signed.pop("pq_signature", None)
++    signed["signature"] = base64.b64encode(private_key.sign(message)).decode("ascii")
++    if pq_private_key_hex:
++        if MLDSA65PrivateKey is None:
++            raise ValueError("ML-DSA signing needs cryptography >= 46 with OpenSSL >= 3.5")
++        pq_key = MLDSA65PrivateKey.from_seed_bytes(bytes.fromhex(pq_private_key_hex))
++        signed["pq_signature"] = base64.b64encode(pq_key.sign(message)).decode("ascii")
+     return signed
+ 
+ 
+@@ -163,6 +208,11 @@ def load_signing_key_from_env() -> Optional[str]:
+     return os.environ.get("EDGE_COMMAND_SIGNING_KEY_HEX")
+ 
+ 
++def load_pq_signing_key_from_env() -> Optional[str]:
++    """Load the optional ML-DSA-65 seed (hex) that turns on hybrid command signing."""
++    return os.environ.get("EDGE_COMMAND_PQ_SIGNING_KEY_HEX") or None
++
++
+ def build_signed_command(
+     *,
+     device_id: str,
+@@ -170,6 +220,7 @@ def build_signed_command(
+     action: str,
+     params: Dict[str, Any],
+     private_key_hex: str,
++    pq_private_key_hex: Optional[str] = None,
+ ) -> Dict[str, Any]:
+     """Build and sign a command envelope for MQTT delivery."""
+     envelope: Dict[str, Any] = {
+@@ -183,4 +234,4 @@ def build_signed_command(
+         "params": params,
+         "signature": "",
+     }
+-    return sign_command_envelope(envelope, private_key_hex)
++    return sign_command_envelope(envelope, private_key_hex, pq_private_key_hex)
+diff --git a/src/control_plane/service.py b/src/control_plane/service.py
+index 618f421..f763764 100644
+--- a/src/control_plane/service.py
++++ b/src/control_plane/service.py
+@@ -42,6 +42,7 @@ class ControlPlaneService:
+         self._audit = audit_log
+         self._issuer = signing_config.get("issuer", "control-plane")
+         self._private_key_hex = self._load_private_key(signing_config, secret_provider)
++        self._pq_private_key_hex = self._load_pq_private_key(signing_config, secret_provider)
+         self._leader_elector = leader_elector
+ 
+     def issue_command(self, device_id: str, action: str, params: Dict[str, Any]) -> Dict[str, Any]:
+@@ -69,6 +70,7 @@ class ControlPlaneService:
+             action=action,
+             params=params,
+             private_key_hex=self._private_key_hex,
++            pq_private_key_hex=self._pq_private_key_hex,
+         )
+ 
+         # Validate envelope shape before publishing.
+@@ -97,6 +99,20 @@ class ControlPlaneService:
+             "status": "published",
+         }
+ 
++    def _load_pq_private_key(
++        self,
++        signing_config: Dict[str, Any],
++        secret_provider: Optional[SecretProvider],
++    ) -> Optional[str]:
++        """Optional ML-DSA-65 seed. Only enable it after every agent runs a hybrid-aware version."""
++        env_name = signing_config.get("pq_private_key_env")
++        if not env_name or secret_provider is None:
++            return None
++        try:
++            return secret_provider.get(str(env_name)) or None
++        except Exception as exc:
++            raise ControlPlaneError(f"could not load post-quantum signing key {env_name}") from exc
++
+     def _load_private_key(
+         self,
+         signing_config: Dict[str, Any],
+diff --git a/tests/test_command_security_pq.py b/tests/test_command_security_pq.py
+new file mode 100644
+index 0000000..ed9581a
+--- /dev/null
++++ b/tests/test_command_security_pq.py
+@@ -0,0 +1,107 @@
++#!/usr/bin/env python3
++"""Hybrid Ed25519 + ML-DSA-65 command signatures: round trip, legacy compatibility, downgrade."""
++
++import base64
++import time
++import unittest
++import uuid
++
++from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
++
++from src.command_envelope import canonical_signing_bytes, parse_command_payload
++from src.command_security import CommandVerifier, sign_command_envelope
++
++try:
++    from cryptography.hazmat.primitives.asymmetric.mldsa import MLDSA65PrivateKey
++except ImportError:  # pragma: no cover
++    MLDSA65PrivateKey = None
++
++
++@unittest.skipIf(MLDSA65PrivateKey is None, "cryptography without ML-DSA support")
++class TestHybridCommandSignatures(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls) -> None:
++        ed = Ed25519PrivateKey.generate()
++        cls.ed_hex = ed.private_bytes_raw().hex()
++        cls.ed_pub_hex = ed.public_key().public_bytes_raw().hex()
++        pq = MLDSA65PrivateKey.generate()
++        cls.pq_seed_hex = pq.private_bytes_raw().hex()
++        cls.pq_pub_hex = pq.public_key().public_bytes_raw().hex()
++
++    def _config(self, hybrid: bool) -> dict:
++        signer = {"issuer": "control-plane", "public_key_hex": self.ed_pub_hex}
++        if hybrid:
++            signer["pq_public_key_hex"] = self.pq_pub_hex
++        return {
++            "device_id": "edge-agent-001",
++            "require_signed_commands": True,
++            "replay_store": {"type": "memory"},
++            "trusted_signers": [signer],
++            "policy": {
++                "allowed_actions": ["deploy"],
++                "allowed_deployment_types": ["docker"],
++                "allowed_images": ["nginx:*"],
++            },
++        }
++
++    def _envelope(self) -> dict:
++        return {
++            "version": "1",
++            "command_id": str(uuid.uuid4()),
++            "timestamp": int(time.time()),
++            "nonce": "nonce-" + uuid.uuid4().hex[:12],
++            "issuer": "control-plane",
++            "device_id": "edge-agent-001",
++            "action": "deploy",
++            "params": {"type": "docker", "name": "web", "image": "nginx:latest"},
++            "signature": "",
++        }
++
++    def test_hybrid_round_trip(self) -> None:
++        signed = sign_command_envelope(self._envelope(), self.ed_hex, self.pq_seed_hex)
++        self.assertEqual(len(base64.b64decode(signed["pq_signature"])), 3309)
++        CommandVerifier(self._config(hybrid=True)).verify_payload(_dump(signed))
++
++    def test_canonical_bytes_unchanged_for_legacy_envelopes(self) -> None:
++        env = self._envelope()
++        env["signature"] = "x"
++        with_pq = dict(env, pq_signature="y")
++        self.assertEqual(canonical_signing_bytes(env), canonical_signing_bytes(with_pq))
++
++    def test_legacy_signer_still_accepts_classical_commands(self) -> None:
++        signed = sign_command_envelope(self._envelope(), self.ed_hex)
++        self.assertNotIn("pq_signature", signed)
++        CommandVerifier(self._config(hybrid=False)).verify_payload(_dump(signed))
++
++    def test_hybrid_signer_rejects_stripped_pq_signature(self) -> None:
++        signed = sign_command_envelope(self._envelope(), self.ed_hex, self.pq_seed_hex)
++        signed.pop("pq_signature")
++        with self.assertRaisesRegex(Exception, "post-quantum signature required"):
++            CommandVerifier(self._config(hybrid=True)).verify_payload(_dump(signed))
++
++    def test_hybrid_signer_rejects_bad_pq_signature(self) -> None:
++        signed = sign_command_envelope(self._envelope(), self.ed_hex, self.pq_seed_hex)
++        other = MLDSA65PrivateKey.generate().sign(b"something else")
++        signed["pq_signature"] = base64.b64encode(other).decode()
++        with self.assertRaisesRegex(Exception, "invalid post-quantum"):
++            CommandVerifier(self._config(hybrid=True)).verify_payload(_dump(signed))
++
++    def test_tampered_params_fail(self) -> None:
++        signed = sign_command_envelope(self._envelope(), self.ed_hex, self.pq_seed_hex)
++        signed["params"]["image"] = "nginx:evil"
++        with self.assertRaises(Exception):
++            CommandVerifier(self._config(hybrid=True)).verify_payload(_dump(signed))
++
++    def test_hybrid_envelope_fits_payload_limit(self) -> None:
++        signed = sign_command_envelope(self._envelope(), self.ed_hex, self.pq_seed_hex)
++        parse_command_payload(_dump(signed))  # raises if over MAX_PAYLOAD_BYTES (64 KiB)
++
++
++def _dump(obj: dict) -> str:
++    import json
++
++    return json.dumps(obj)
++
++
++if __name__ == "__main__":
++    unittest.main()
