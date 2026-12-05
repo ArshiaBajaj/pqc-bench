@@ -22,7 +22,7 @@ CLASSICAL = {
 CLASSICAL["typescript"] = CLASSICAL["javascript"]
 PQ_OK = {
     "python": r"asymmetric\.(mlkem|mldsa)|asymmetric import (mlkem|mldsa)|MLKEM768|MLDSA65|ML-KEM|ML-DSA",
-    "go": r"\"crypto/mlkem\"|circl/sign/mldsa|circl/kem/mlkem|X25519MLKEM768",
+    "go": r"\"crypto/(mlkem|mldsa)\"|circl/sign/mldsa|circl/kem/mlkem|X25519MLKEM768",
     "javascript": r"@noble/post-quantum|ml_kem768|ml_dsa65|ml_kem1024|ml_dsa87|X25519MLKEM768",
 }
 PQ_OK["typescript"] = PQ_OK["javascript"]

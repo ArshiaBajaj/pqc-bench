@@ -27,3 +27,9 @@ Lesson for the benchmark: tier labels must come from reading the code, and "who 
 
 ## Blocked
 This session's permission check blocks installing third-party packages (e.g. `pip install -r requirements.txt`), so repos whose tests need extra dependencies (e.g. edge-deployment-manager needs `docker`) can't have their test suites run here. Aeon only needed `cryptography`, which was already installed.
+
+## Batch 2 (Dec 5, evening)
+
+- **akintunero/edge-deployment-manager:** hybrid Ed25519 + ML-DSA-65 command signatures (`pq_signature` field, optional so pre-hybrid commands stay valid; per-issuer `pq_public_key_hex` makes PQ mandatory to block downgrades). CI run #2: 45/45 existing tests still pass (2 pre-existing `redis` failures unchanged) + 7 new tests pass. A bug in the first draft (the envelope parser treated every allowed field as required, which would have rejected every old command) was caught by the tests and fixed before submission.
+- **werbot/lime:** hybrid licenses in a new `LICENSE KEY PQ` PEM block (Ed25519 sig + ML-DSA-65 sig + payload) using Go 1.27's standard `crypto/mldsa`. Classical licenses still verify unless the verifier has an ML-DSA key, which then rejects them (downgrade protection). 5 new tests. Not compiled locally (Go 1.27 toolchain download is blocked in this session); CI compiles and tests it.
+- **tabloy/keygate:** deferred. It has three separate signing systems (license tokens, release signing, and Tauri minisign updater signatures). The Tauri part is counterparty-bound and must not change, so this needs per-subsystem treatment.
