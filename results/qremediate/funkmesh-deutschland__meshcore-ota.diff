@@ -1,0 +1,5 @@
+qremediate: 3 finding(s), 0 candidate fix(es) (0 codemod-verified, 0 LLM-proposed), 3 not auto-fixable.
+Not auto-fixed (needs review or the LLM layer):
+  - python-eddsa tools/mcota.py:608 — no deterministic fix available
+  - python-eddsa tools/mcota.py:974 — no deterministic fix available
+  - dep-vulnerable tools/requirements.txt:3 — no deterministic fix available

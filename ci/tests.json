@@ -1,0 +1,202 @@
+[
+ {
+  "repo": "werbot/lime",
+  "slug": "werbot__lime",
+  "lang": "go",
+  "tier": "own-both-ends",
+  "test": "go test ./...",
+  "commit": "1da75325133c8dd5bfb483677c4db1df65098c6a"
+ },
+ {
+  "repo": "tabloy/keygate",
+  "slug": "tabloy__keygate",
+  "lang": "go",
+  "tier": "own-both-ends",
+  "test": "go test ./...",
+  "commit": "ed028a9bdab5b8f66d6bbc4d7f59ebfc15efa6e3"
+ },
+ {
+  "repo": "opencoff/sigtool",
+  "slug": "opencoff__sigtool",
+  "lang": "go",
+  "tier": "own-both-ends",
+  "test": "go test ./...",
+  "commit": "d946ad60dd07666978aa7f05a4a6d4b50546ee90"
+ },
+ {
+  "repo": "ysmood/whisper",
+  "slug": "ysmood__whisper",
+  "lang": "go",
+  "tier": "own-both-ends",
+  "test": "go test ./...",
+  "commit": "5e06ffb6e80408ea9aebb59bff851f6848a36bf0"
+ },
+ {
+  "repo": "NobleMajo/vault",
+  "slug": "NobleMajo__vault",
+  "lang": "go",
+  "tier": "own-both-ends",
+  "test": "go test ./...",
+  "commit": "2c2b2aa6defd2e88b00756ed2a3c4cf24aec2025"
+ },
+ {
+  "repo": "akintunero/edge-deployment-manager",
+  "slug": "akintunero__edge-deployment-manager",
+  "lang": "python",
+  "tier": "own-both-ends",
+  "test": "(pip install -r requirements.txt || true) && (pip install -e '.[test]' || pip install -e '.[dev]' || pip install -e . || true) && pip install pytest && python -m pytest -q",
+  "commit": "26b887c5678d29a714fec0f4328b27781e067b13"
+ },
+ {
+  "repo": "congge918/technocore-human-approved-signer",
+  "slug": "congge918__technocore-human-approved-signer",
+  "lang": "python",
+  "tier": "counterparty-bound",
+  "test": "(pip install -r requirements.txt || true) && (pip install -e '.[test]' || pip install -e '.[dev]' || pip install -e . || true) && pip install pytest && python -m pytest -q",
+  "commit": "eb648d7028b798ec59d952b9ad585cfddde2629d"
+ },
+ {
+  "repo": "priyansh-anand/steganographer",
+  "slug": "priyansh-anand__steganographer",
+  "lang": "python",
+  "tier": "standards-bound",
+  "test": "(pip install -r requirements.txt || true) && (pip install -e '.[test]' || pip install -e '.[dev]' || pip install -e . || true) && pip install pytest && python -m pytest -q",
+  "commit": "af19a5ddca7015dcdf519ded2993690c5b8f5bbd"
+ },
+ {
+  "repo": "funkmesh-deutschland/meshcore-ota",
+  "slug": "funkmesh-deutschland__meshcore-ota",
+  "lang": "python",
+  "tier": "counterparty-bound",
+  "test": "(pip install -r requirements.txt || true) && (pip install -e '.[test]' || pip install -e '.[dev]' || pip install -e . || true) && pip install pytest && python -m pytest -q",
+  "commit": "1322fb4635f459ca972e0cf30cfa312405431e1f"
+ },
+ {
+  "repo": "AEON-7/Aeon-Bench-Pod",
+  "slug": "AEON-7__Aeon-Bench-Pod",
+  "lang": "python",
+  "tier": "own-both-ends",
+  "test": "cd mvp && pip install cryptography>=46 && for t in test_retry_no_answer.py test_resume_submit.py test_endpoint_attest.py test_attest_hybrid.py; do if [ -f $t ]; then echo \"== $t\"; python $t || exit 1; fi; done",
+  "commit": "20e87a05004e7d97013c80270747c2df79445a8e"
+ },
+ {
+  "repo": "abdorrahmani/CryptoLens",
+  "slug": "abdorrahmani__CryptoLens",
+  "lang": "go",
+  "tier": "own-both-ends",
+  "test": "go test ./...",
+  "commit": "c6443e009c4bc8b22220a28c334d01fa099765b6"
+ },
+ {
+  "repo": "vimalloc/flask-jwt-extended",
+  "slug": "vimalloc__flask-jwt-extended",
+  "lang": "python",
+  "tier": "standards-bound",
+  "test": "(pip install -r requirements.txt || true) && (pip install -e '.[test]' || pip install -e '.[dev]' || pip install -e . || true) && pip install pytest && python -m pytest -q",
+  "commit": "353551c2334f785b3e4ed4e0950094c1d9e4a5e5"
+ },
+ {
+  "repo": "everysoftware/fastid",
+  "slug": "everysoftware__fastid",
+  "lang": "python",
+  "tier": "standards-bound",
+  "test": "(pip install -r requirements.txt || true) && (pip install -e '.[test]' || pip install -e '.[dev]' || pip install -e . || true) && pip install pytest && python -m pytest -q",
+  "commit": "d0325ae84ce0d2f73ea18d4e78e829636e998764"
+ },
+ {
+  "repo": "hiddeco/sshsig",
+  "slug": "hiddeco__sshsig",
+  "lang": "go",
+  "tier": "standards-bound",
+  "test": "go test ./...",
+  "commit": "0201a30dcc04627990db03c4088022d15ec9a377"
+ },
+ {
+  "repo": "dhensby/node-http-message-signatures",
+  "slug": "dhensby__node-http-message-signatures",
+  "lang": "typescript",
+  "tier": "standards-bound",
+  "test": "(npm ci || npm install) && npm test",
+  "commit": "0a71fe9a79b7317b89e7811326f0463e6585c19d"
+ },
+ {
+  "repo": "madflojo/testcerts",
+  "slug": "madflojo__testcerts",
+  "lang": "go",
+  "tier": "standards-bound",
+  "test": "go test ./...",
+  "commit": "13932410d54c1193092436cea61fec322bd9ea0a"
+ },
+ {
+  "repo": "miladezzat/encrypt-rsa",
+  "slug": "miladezzat__encrypt-rsa",
+  "lang": "typescript",
+  "tier": "standards-bound",
+  "test": "(npm ci || npm install) && npm test",
+  "commit": "98c883f56d0167fb59e9d1e846a9683de3c32449"
+ },
+ {
+  "repo": "ryanbekhen/cryptkhen",
+  "slug": "ryanbekhen__cryptkhen",
+  "lang": "typescript",
+  "tier": "standards-bound",
+  "test": "(npm ci || npm install) && npm test",
+  "commit": "1f6d92e952b60192ae6e0cfa33fee356b31c74aa"
+ },
+ {
+  "repo": "nao1215/jose",
+  "slug": "nao1215__jose",
+  "lang": "go",
+  "tier": "standards-bound",
+  "test": "go test ./...",
+  "commit": "0d8592e15148105e01b59dcdcf8d9a3c4ba0d834"
+ },
+ {
+  "repo": "stoyan-stoyanov/wavefunction",
+  "slug": "stoyan-stoyanov__wavefunction",
+  "lang": "python",
+  "tier": "counterparty-bound",
+  "test": "(pip install -r requirements.txt || true) && (pip install -e '.[test]' || pip install -e '.[dev]' || pip install -e . || true) && pip install pytest && python -m pytest -q",
+  "commit": "8cfa887b793fb7a478f84c33c18d78e52fd3b200"
+ },
+ {
+  "repo": "a-tokyo/apple-signin-auth",
+  "slug": "a-tokyo__apple-signin-auth",
+  "lang": "javascript",
+  "tier": "counterparty-bound",
+  "test": "(npm ci || npm install) && npm test",
+  "commit": "562baff06020ae939ff24582edcb958c218bd1fd"
+ },
+ {
+  "repo": "awslabs/aws-jwt-verify",
+  "slug": "awslabs__aws-jwt-verify",
+  "lang": "typescript",
+  "tier": "counterparty-bound",
+  "test": "(npm ci || npm install) && npm test",
+  "commit": "cca6b7cceb40ef54fc7175a2b2c8102ac94b4576"
+ },
+ {
+  "repo": "mmvergara/nextjs-discord-bot-boilerplate",
+  "slug": "mmvergara__nextjs-discord-bot-boilerplate",
+  "lang": "typescript",
+  "tier": "counterparty-bound",
+  "test": "(npm ci || npm install) && npm test",
+  "commit": "7c4a936b13597eba3df8ea67e9d8d685a195b5a3"
+ },
+ {
+  "repo": "snok/django-auth-adfs",
+  "slug": "snok__django-auth-adfs",
+  "lang": "python",
+  "tier": "counterparty-bound",
+  "test": "(pip install -r requirements.txt || true) && (pip install -e '.[test]' || pip install -e '.[dev]' || pip install -e . || true) && pip install pytest && python -m pytest -q",
+  "commit": "d18c2e4251069aa266e47f30efeffd7c81c6fb2a"
+ },
+ {
+  "repo": "auth0/go-jwt-middleware",
+  "slug": "auth0__go-jwt-middleware",
+  "lang": "go",
+  "tier": "counterparty-bound",
+  "test": "go test ./...",
+  "commit": "87966f643f66b89006d67db79f07517bd4b196d5"
+ }
+]

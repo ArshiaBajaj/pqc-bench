@@ -1,0 +1,6 @@
+work/
+runs/claude/*/
+runs/qremediate/
+tools/
+__pycache__/
+*.zip

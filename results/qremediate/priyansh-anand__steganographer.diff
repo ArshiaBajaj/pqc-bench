@@ -1,0 +1,9 @@
+qremediate: 7 finding(s), 0 candidate fix(es) (0 codemod-verified, 0 LLM-proposed), 7 not auto-fixable.
+Not auto-fixed (needs review or the LLM layer):
+  - dep-vulnerable pyproject.toml:15 — no deterministic fix available
+  - dep-vulnerable requirements.txt:3 — no deterministic fix available
+  - python-eddsa src/steganographer/signing.py:101 — no deterministic fix available
+  - python-eddsa tests/test_signing.py:20 — no deterministic fix available
+  - python-eddsa tests/test_signing.py:41 — no deterministic fix available
+  - python-rsa-keygen tests/test_signing.py:83 — no deterministic fix available
+  - python-rsa-keygen tests/test_signing.py:97 — no deterministic fix available

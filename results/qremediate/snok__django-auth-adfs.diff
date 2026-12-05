@@ -1,0 +1,13 @@
+qremediate: 11 finding(s), 0 candidate fix(es) (0 codemod-verified, 0 LLM-proposed), 11 not auto-fixable.
+Not auto-fixed (needs review or the LLM layer):
+  - jwt-classical-alg django_auth_adfs/backend.py:164 — no deterministic fix available
+  - jwt-classical-alg django_auth_adfs/backend.py:164 — no deterministic fix available
+  - jwt-classical-alg django_auth_adfs/backend.py:164 — no deterministic fix available
+  - dep-vulnerable pyproject.toml:1 — no deterministic fix available
+  - dep-vulnerable pyproject.toml:47 — no deterministic fix available
+  - xmldsig-rsa-sign tests/mock_files/FederationMetadata.xml:6 — no deterministic fix available
+  - python-rsa-keygen tests/utils.py:20 — no deterministic fix available
+  - jwt-classical-alg tests/utils.py:161 — no deterministic fix available
+  - jwt-classical-alg tests/utils.py:219 — no deterministic fix available
+  - jwk-rsa tests/utils.py:321 — no deterministic fix available
+  … and 1 more.

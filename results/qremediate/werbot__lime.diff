@@ -1,0 +1,10 @@
+qremediate: 8 finding(s), 0 candidate fix(es) (0 codemod-verified, 0 LLM-proposed), 8 not auto-fixable.
+Not auto-fixed (needs review or the LLM layer):
+  - dep-vulnerable go.mod:11 — no deterministic fix available
+  - dep-vulnerable go.mod:20 — no deterministic fix available
+  - go-rsa-keygen pkg/crypto/crypto.go:17 — no deterministic fix available
+  - go-x509-parse pkg/crypto/crypto.go:24 — no deterministic fix available
+  - go-ed25519 pkg/crypto/crypto.go:29 — no deterministic fix available
+  - go-jwt-signingmethod pkg/jwtutil/jwtutil.go:28 — no deterministic fix available
+  - go-ed25519 pkg/license/license.go:47 — no deterministic fix available
+  - go-ed25519-verify pkg/license/license.go:90 — no deterministic fix available

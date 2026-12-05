@@ -1,0 +1,13 @@
+qremediate: 28 finding(s), 0 candidate fix(es) (0 codemod-verified, 0 LLM-proposed), 28 not auto-fixable.
+Not auto-fixed (needs review or the LLM layer):
+  - dep-vulnerable go.mod:11 — no deterministic fix available
+  - dep-vulnerable go.mod:20 — no deterministic fix available
+  - go-ed25519 internal/handler/flag_entitlements_test.go:49 — no deterministic fix available
+  - go-ed25519 internal/license/token.go:104 — no deterministic fix available
+  - go-ed25519-verify internal/license/token.go:124 — no deterministic fix available
+  - go-ed25519 internal/service/bruteforce_scope_test.go:83 — no deterministic fix available
+  - go-tls-insecure-skip-verify internal/service/email_auth_test.go:107 — no deterministic fix available
+  - go-tls-insecure-skip-verify internal/service/email_auth_test.go:156 — no deterministic fix available
+  - go-tls-insecure-skip-verify internal/service/email_auth_test.go:386 — no deterministic fix available
+  - go-rsa-keygen internal/service/email_auth_test.go:501 — no deterministic fix available
+  … and 18 more.

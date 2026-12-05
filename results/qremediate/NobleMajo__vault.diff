@@ -1,0 +1,10 @@
+qremediate: 8 finding(s), 0 candidate fix(es) (0 codemod-verified, 0 LLM-proposed), 8 not auto-fixable.
+Not auto-fixed (needs review or the LLM layer):
+  - dep-vulnerable go.mod:8 — no deterministic fix available
+  - go-rsa-encrypt lib/cryption/cryption.go:265 — no deterministic fix available
+  - go-x509-parse lib/cryption/cryption.go:337 — no deterministic fix available
+  - go-x509-parse lib/cryption/cryption.go:369 — no deterministic fix available
+  - pem-openssh-private-key test-keys/test_id_rsa:1 — no deterministic fix available
+  - ssh-public-key test-keys/test_id_rsa.pub:1 — no deterministic fix available
+  - pem-public-key test-keys/test_id_rsa.pub.pem:1 — no deterministic fix available
+  - pem-rsa-private-key test-keys/test_id_rsa.rsa:1 — no deterministic fix available

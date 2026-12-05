@@ -1,0 +1,5 @@
+qremediate: 3 finding(s), 0 candidate fix(es) (0 codemod-verified, 0 LLM-proposed), 3 not auto-fixable.
+Not auto-fixed (needs review or the LLM layer):
+  - python-eddsa mvp/aeon/attest.py:141 — no deterministic fix available
+  - python-eddsa mvp/pod/aeon_submit.py:53 — no deterministic fix available
+  - dep-vulnerable mvp/requirements.txt:4 — no deterministic fix available

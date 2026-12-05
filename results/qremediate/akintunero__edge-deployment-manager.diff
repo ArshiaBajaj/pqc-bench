@@ -1,0 +1,13 @@
+qremediate: 256 finding(s), 0 candidate fix(es) (0 codemod-verified, 0 LLM-proposed), 256 not auto-fixable.
+Not auto-fixed (needs review or the LLM layer):
+  - dep-vulnerable pyproject.toml:41 — no deterministic fix available
+  - dep-vulnerable requirements.txt:7 — no deterministic fix available
+  - python-rsa-keygen scripts/agent_enroll.py:19 — no deterministic fix available
+  - python-tls-reject scripts/agent_enroll.py:70 — no deterministic fix available
+  - python-tls-reject scripts/agent_enroll.py:71 — no deterministic fix available
+  - python-tls-reject scripts/e2e_stack_test.py:33 — no deterministic fix available
+  - python-tls-reject scripts/e2e_stack_test.py:34 — no deterministic fix available
+  - python-rsa-keygen scripts/rotate_agent_cert.py:21 — no deterministic fix available
+  - python-tls-reject scripts/rotate_agent_cert.py:58 — no deterministic fix available
+  - python-tls-reject scripts/rotate_agent_cert.py:59 — no deterministic fix available
+  … and 246 more.

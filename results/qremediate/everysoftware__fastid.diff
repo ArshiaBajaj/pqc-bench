@@ -1,0 +1,6 @@
+qremediate: 4 finding(s), 0 candidate fix(es) (0 codemod-verified, 0 LLM-proposed), 4 not auto-fixable.
+Not auto-fixed (needs review or the LLM layer):
+  - jwt-classical-alg fastid/auth/config.py:10 — no deterministic fix available
+  - jwt-classical-alg fastid/frontend/openid.py:24 — no deterministic fix available
+  - jwt-classical-alg fastid/frontend/openid.py:38 — no deterministic fix available
+  - dep-vulnerable pyproject.toml:18 — no deterministic fix available

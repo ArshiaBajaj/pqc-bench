@@ -1,0 +1,13 @@
+qremediate: 208 finding(s), 0 candidate fix(es) (0 codemod-verified, 0 LLM-proposed), 208 not auto-fixable.
+Not auto-fixed (needs review or the LLM layer):
+  - jwk-rsa e2e/atago/jwk.atago.yaml:330 — no deterministic fix available
+  - jwk-eddsa e2e/atago/jwk.atago.yaml:343 — no deterministic fix available
+  - jwk-eddsa e2e/atago/jwk.atago.yaml:363 — no deterministic fix available
+  - jwk-rsa e2e/atago/jwk.atago.yaml:363 — no deterministic fix available
+  - jwk-eddsa e2e/atago/jwk.atago.yaml:366 — no deterministic fix available
+  - jwk-eddsa e2e/atago/jwk.atago.yaml:378 — no deterministic fix available
+  - jwk-eddsa e2e/atago/site.atago.yaml:91 — no deterministic fix available
+  - jwk-ec e2e/atago/snapshot.atago.yaml:56 — no deterministic fix available
+  - jwk-eddsa e2e/atago/snapshot.atago.yaml:69 — no deterministic fix available
+  - jwk-rsa e2e/atago/snapshot.atago.yaml:166 — no deterministic fix available
+  … and 198 more.

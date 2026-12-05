@@ -1,0 +1,13 @@
+qremediate: 27 finding(s), 0 candidate fix(es) (0 codemod-verified, 0 LLM-proposed), 27 not auto-fixable.
+Not auto-fixed (needs review or the LLM layer):
+  - node-crypto-keygen __tests__/index.unit.test.js:17 — no deterministic fix available
+  - jwt-classical-alg __tests__/index.unit.test.js:26 — no deterministic fix available
+  - node-crypto-keygen __tests__/index.unit.test.js:34 — no deterministic fix available
+  - jwt-classical-alg __tests__/index.unit.test.js:47 — no deterministic fix available
+  - node-crypto-keygen __tests__/index.unit.test.js:112 — no deterministic fix available
+  - jwt-classical-alg __tests__/index.unit.test.js:123 — no deterministic fix available
+  - jwt-classical-alg __tests__/index.unit.test.js:130 — no deterministic fix available
+  - jwt-classical-alg __tests__/index.unit.test.js:166 — no deterministic fix available
+  - jwt-classical-alg __tests__/index.unit.test.js:217 — no deterministic fix available
+  - jwt-classical-alg flow-typed/npm/jsonwebtoken_v9.x.x.js:9 — no deterministic fix available
+  … and 17 more.

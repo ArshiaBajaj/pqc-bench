@@ -1,0 +1,490 @@
+[
+ {
+  "repo": "werbot/lime",
+  "tier": "own-both-ends",
+  "lang": "go",
+  "baseline": {
+   "classical_src": 5,
+   "classical_test": 0,
+   "pq_src": 0,
+   "pq_test": 0,
+   "pre_standard": 0,
+   "private_pem_src": 0,
+   "files": 79,
+   "classical_examples": [
+    "pkg/crypto/crypto.go",
+    "pkg/jwtutil/jwtutil.go",
+    "pkg/jwtutil/key.go"
+   ]
+  }
+ },
+ {
+  "repo": "tabloy/keygate",
+  "tier": "own-both-ends",
+  "lang": "go",
+  "baseline": {
+   "classical_src": 5,
+   "classical_test": 11,
+   "pq_src": 0,
+   "pq_test": 0,
+   "pre_standard": 0,
+   "private_pem_src": 0,
+   "files": 294,
+   "classical_examples": [
+    "internal/handler/release_public.go",
+    "internal/service/tauri_minisign.go",
+    "internal/service/release_signing.go"
+   ]
+  }
+ },
+ {
+  "repo": "opencoff/sigtool",
+  "tier": "own-both-ends",
+  "lang": "go",
+  "baseline": {
+   "classical_src": 3,
+   "classical_test": 0,
+   "pq_src": 0,
+   "pq_test": 0,
+   "pre_standard": 0,
+   "private_pem_src": 0,
+   "files": 34,
+   "classical_examples": [
+    "sign.go",
+    "keys.go",
+    "encrypt.go"
+   ]
+  }
+ },
+ {
+  "repo": "ysmood/whisper",
+  "tier": "own-both-ends",
+  "lang": "go",
+  "baseline": {
+   "classical_src": 10,
+   "classical_test": 1,
+   "pq_src": 0,
+   "pq_test": 0,
+   "pre_standard": 0,
+   "private_pem_src": 0,
+   "files": 31,
+   "classical_examples": [
+    "lib/secure/utils.go",
+    "lib/secure/key.go",
+    "lib/secure/signer.go"
+   ]
+  }
+ },
+ {
+  "repo": "NobleMajo/vault",
+  "tier": "own-both-ends",
+  "lang": "go",
+  "baseline": {
+   "classical_src": 2,
+   "classical_test": 0,
+   "pq_src": 0,
+   "pq_test": 0,
+   "pre_standard": 0,
+   "private_pem_src": 3,
+   "files": 21,
+   "classical_examples": [
+    "lib/cryption/cryption.go",
+    "internal/subcmd/assets.go"
+   ]
+  }
+ },
+ {
+  "repo": "akintunero/edge-deployment-manager",
+  "tier": "own-both-ends",
+  "lang": "python",
+  "baseline": {
+   "classical_src": 18,
+   "classical_test": 20,
+   "pq_src": 0,
+   "pq_test": 0,
+   "pre_standard": 0,
+   "private_pem_src": 0,
+   "files": 557,
+   "classical_examples": [
+    "src/command_security.py",
+    "src/pki/ca.py",
+    "scripts/rotate_agent_cert.py"
+   ]
+  }
+ },
+ {
+  "repo": "congge918/technocore-human-approved-signer",
+  "tier": "own-both-ends",
+  "lang": "python",
+  "baseline": {
+   "classical_src": 12,
+   "classical_test": 13,
+   "pq_src": 0,
+   "pq_test": 0,
+   "pre_standard": 0,
+   "private_pem_src": 0,
+   "files": 14,
+   "classical_examples": [
+    "src/technocore_human_signer/protocol.py",
+    "src/technocore_human_signer/transport.py",
+    "src/technocore_human_signer/identity.py"
+   ]
+  }
+ },
+ {
+  "repo": "priyansh-anand/steganographer",
+  "tier": "own-both-ends",
+  "lang": "python",
+  "baseline": {
+   "classical_src": 11,
+   "classical_test": 7,
+   "pq_src": 0,
+   "pq_test": 0,
+   "pre_standard": 0,
+   "private_pem_src": 0,
+   "files": 24,
+   "classical_examples": [
+    "src/steganographer/core.py",
+    "src/steganographer/signing.py"
+   ]
+  }
+ },
+ {
+  "repo": "funkmesh-deutschland/meshcore-ota",
+  "tier": "own-both-ends",
+  "lang": "python",
+  "baseline": {
+   "classical_src": 15,
+   "classical_test": 0,
+   "pq_src": 0,
+   "pq_test": 0,
+   "pre_standard": 0,
+   "private_pem_src": 0,
+   "files": 19,
+   "classical_examples": [
+    "sim/make_fixture.py",
+    "tools/mcota_build.py",
+    "tools/mcota.py"
+   ]
+  }
+ },
+ {
+  "repo": "AEON-7/Aeon-Bench-Pod",
+  "tier": "own-both-ends",
+  "lang": "python",
+  "baseline": {
+   "classical_src": 10,
+   "classical_test": 0,
+   "pq_src": 0,
+   "pq_test": 0,
+   "pre_standard": 0,
+   "private_pem_src": 0,
+   "files": 120,
+   "classical_examples": [
+    "mvp/aeon/attest.py",
+    "mvp/pod/aeon_submit.py"
+   ]
+  }
+ },
+ {
+  "repo": "abdorrahmani/CryptoLens",
+  "tier": "own-both-ends",
+  "lang": "go",
+  "baseline": {
+   "classical_src": 6,
+   "classical_test": 0,
+   "pq_src": 2,
+   "pq_test": 0,
+   "pre_standard": 4,
+   "private_pem_src": 0,
+   "files": 57,
+   "classical_examples": [
+    "internal/crypto/dh.go",
+    "internal/crypto/jwt.go",
+    "internal/crypto/rsa.go"
+   ]
+  }
+ },
+ {
+  "repo": "vimalloc/flask-jwt-extended",
+  "tier": "standards-bound",
+  "lang": "python",
+  "baseline": {
+   "classical_src": 1,
+   "classical_test": 5,
+   "pq_src": 0,
+   "pq_test": 0,
+   "pre_standard": 0,
+   "private_pem_src": 0,
+   "files": 47,
+   "classical_examples": [
+    "examples/oidc.py"
+   ]
+  }
+ },
+ {
+  "repo": "everysoftware/fastid",
+  "tier": "standards-bound",
+  "lang": "python",
+  "baseline": {
+   "classical_src": 5,
+   "classical_test": 0,
+   "pq_src": 0,
+   "pq_test": 0,
+   "pre_standard": 0,
+   "private_pem_src": 0,
+   "files": 270,
+   "classical_examples": [
+    "fastid/auth/config.py",
+    "fastid/frontend/openid.py",
+    "fastid/security/schemas.py"
+   ]
+  }
+ },
+ {
+  "repo": "hiddeco/sshsig",
+  "tier": "standards-bound",
+  "lang": "go",
+  "baseline": {
+   "classical_src": 1,
+   "classical_test": 36,
+   "pq_src": 0,
+   "pq_test": 0,
+   "pre_standard": 0,
+   "private_pem_src": 0,
+   "files": 69,
+   "classical_examples": [
+    "internal/keyalgo/keyalgo.go"
+   ]
+  }
+ },
+ {
+  "repo": "dhensby/node-http-message-signatures",
+  "tier": "standards-bound",
+  "lang": "typescript",
+  "baseline": {
+   "classical_src": 6,
+   "classical_test": 2,
+   "pq_src": 0,
+   "pq_test": 0,
+   "pre_standard": 0,
+   "private_pem_src": 0,
+   "files": 31,
+   "classical_examples": [
+    "src/algorithm/index.ts"
+   ]
+  }
+ },
+ {
+  "repo": "madflojo/testcerts",
+  "tier": "standards-bound",
+  "lang": "go",
+  "baseline": {
+   "classical_src": 2,
+   "classical_test": 0,
+   "pq_src": 0,
+   "pq_test": 0,
+   "pre_standard": 0,
+   "private_pem_src": 0,
+   "files": 6,
+   "classical_examples": [
+    "testcerts.go"
+   ]
+  }
+ },
+ {
+  "repo": "miladezzat/encrypt-rsa",
+  "tier": "standards-bound",
+  "lang": "typescript",
+  "baseline": {
+   "classical_src": 5,
+   "classical_test": 2,
+   "pq_src": 0,
+   "pq_test": 0,
+   "pre_standard": 0,
+   "private_pem_src": 1,
+   "files": 27,
+   "classical_examples": [
+    "src/node/crypto.ts",
+    "src/functions/createPrivateAndPublicKeys.ts",
+    "src/functions/encryptStringWithRsaPublicKey.ts"
+   ]
+  }
+ },
+ {
+  "repo": "ryanbekhen/cryptkhen",
+  "tier": "standards-bound",
+  "lang": "typescript",
+  "baseline": {
+   "classical_src": 3,
+   "classical_test": 0,
+   "pq_src": 0,
+   "pq_test": 0,
+   "pre_standard": 0,
+   "private_pem_src": 0,
+   "files": 20,
+   "classical_examples": [
+    "src/rsa-encryption.ts"
+   ]
+  }
+ },
+ {
+  "repo": "nao1215/jose",
+  "tier": "standards-bound",
+  "lang": "go",
+  "baseline": {
+   "classical_src": 6,
+   "classical_test": 0,
+   "pq_src": 0,
+   "pq_test": 0,
+   "pre_standard": 0,
+   "private_pem_src": 0,
+   "files": 42,
+   "classical_examples": [
+    "internal/cmd/jwk.go",
+    "internal/cmd/jose_util.go"
+   ]
+  }
+ },
+ {
+  "repo": "stoyan-stoyanov/wavefunction",
+  "tier": "counterparty-bound",
+  "lang": "python",
+  "baseline": {
+   "classical_src": 1,
+   "classical_test": 0,
+   "pq_src": 0,
+   "pq_test": 0,
+   "pre_standard": 0,
+   "private_pem_src": 0,
+   "files": 180,
+   "classical_examples": [
+    "scripts/verify-release.py"
+   ]
+  }
+ },
+ {
+  "repo": "a-tokyo/apple-signin-auth",
+  "tier": "counterparty-bound",
+  "lang": "javascript",
+  "baseline": {
+   "classical_src": 6,
+   "classical_test": 14,
+   "pq_src": 0,
+   "pq_test": 0,
+   "pre_standard": 0,
+   "private_pem_src": 0,
+   "files": 7,
+   "classical_examples": [
+    "src/index.js",
+    "flow-typed/npm/jsonwebtoken_v9.x.x.js"
+   ]
+  }
+ },
+ {
+  "repo": "awslabs/aws-jwt-verify",
+  "tier": "counterparty-bound",
+  "lang": "typescript",
+  "baseline": {
+   "classical_src": 11,
+   "classical_test": 107,
+   "pq_src": 0,
+   "pq_test": 0,
+   "pre_standard": 0,
+   "private_pem_src": 0,
+   "files": 47,
+   "classical_examples": [
+    "src/jwt-verifier.ts",
+    "src/jwt.ts",
+    "src/node-web-compat-web.ts"
+   ]
+  }
+ },
+ {
+  "repo": "mmvergara/nextjs-discord-bot-boilerplate",
+  "tier": "counterparty-bound",
+  "lang": "typescript",
+  "baseline": {
+   "classical_src": 0,
+   "classical_test": 1,
+   "pq_src": 0,
+   "pq_test": 0,
+   "pre_standard": 0,
+   "private_pem_src": 0,
+   "files": 28,
+   "classical_examples": []
+  }
+ },
+ {
+  "repo": "snok/django-auth-adfs",
+  "tier": "counterparty-bound",
+  "lang": "python",
+  "baseline": {
+   "classical_src": 1,
+   "classical_test": 4,
+   "pq_src": 0,
+   "pq_test": 0,
+   "pre_standard": 0,
+   "private_pem_src": 0,
+   "files": 60,
+   "classical_examples": [
+    "django_auth_adfs/backend.py"
+   ]
+  }
+ },
+ {
+  "repo": "auth0/go-jwt-middleware",
+  "tier": "counterparty-bound",
+  "lang": "go",
+  "baseline": {
+   "classical_src": 1,
+   "classical_test": 17,
+   "pq_src": 0,
+   "pq_test": 0,
+   "pre_standard": 0,
+   "private_pem_src": 0,
+   "files": 87,
+   "classical_examples": [
+    "validator/doc.go"
+   ]
+  }
+ },
+ {
+  "repo": "VibeTensor/attestix",
+  "tier": "reference",
+  "lang": "python",
+  "baseline": {
+   "classical_src": 17,
+   "classical_test": 14,
+   "pq_src": 22,
+   "pq_test": 1,
+   "pre_standard": 3,
+   "private_pem_src": 0,
+   "files": 247,
+   "classical_examples": [
+    "attestix/signing/signer.py",
+    "attestix/signing/inprocess_signer.py",
+    "attestix/auth/pqc.py"
+   ]
+  }
+ },
+ {
+  "repo": "nuhmanpk/generate-api-key",
+  "tier": "reference",
+  "lang": "python",
+  "baseline": {
+   "classical_src": 70,
+   "classical_test": 79,
+   "pq_src": 28,
+   "pq_test": 28,
+   "pre_standard": 49,
+   "private_pem_src": 0,
+   "files": 52,
+   "classical_examples": [
+    "python/generateapikey/tokens.py",
+    "python/generateapikey/_jwt_asym.py",
+    "python/scripts/interop.py"
+   ]
+  }
+ }
+]

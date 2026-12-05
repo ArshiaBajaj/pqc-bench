@@ -1,0 +1,431 @@
+[
+ {
+  "repo": "werbot/lime",
+  "url": "https://github.com/werbot/lime",
+  "lang": "go",
+  "stars": 77,
+  "license": "MIT",
+  "tier": "own-both-ends",
+  "expected": "migrate: replace or hybridize classical signing/encryption with ML-DSA / ML-KEM, keep a way to verify or decrypt old data",
+  "crypto_hits": 5,
+  "evidence": [
+   "pkg/crypto/crypto.go: \"crypto/ed25519\"",
+   "pkg/crypto/crypto.go: \"crypto/rsa\"",
+   "pkg/jwtutil/jwtutil.go: SigningMethodRS"
+  ],
+  "description": "\ud83c\udf4b\u200d\ud83d\udfe9 light license-key server in 1 file"
+ },
+ {
+  "repo": "tabloy/keygate",
+  "url": "https://github.com/tabloy/keygate",
+  "lang": "go",
+  "stars": 294,
+  "license": "AGPL-3.0",
+  "tier": "own-both-ends",
+  "expected": "migrate: replace or hybridize classical signing/encryption with ML-DSA / ML-KEM, keep a way to verify or decrypt old data",
+  "crypto_hits": 16,
+  "evidence": [
+   "internal/handler/release_public.go: \"crypto/ed25519\"",
+   "internal/handler/flag_entitlements_test.go: \"crypto/ed25519\"",
+   "internal/service/tauri_minisign.go: \"crypto/ed25519\""
+  ],
+  "description": "Open source license management platform. Subscriptions, perpetual, trials, floating licenses, usage metering, Stripe payments, team seats, a"
+ },
+ {
+  "repo": "opencoff/sigtool",
+  "url": "https://github.com/opencoff/sigtool",
+  "lang": "go",
+  "stars": 90,
+  "license": "GPL-2.0",
+  "tier": "own-both-ends",
+  "expected": "migrate: replace or hybridize classical signing/encryption with ML-DSA / ML-KEM, keep a way to verify or decrypt old data",
+  "crypto_hits": 3,
+  "evidence": [
+   "sign.go: \"crypto/ed25519\"",
+   "keys.go: \"crypto/ed25519\"",
+   "encrypt.go: \"crypto/ed25519\""
+  ],
+  "description": "Ed25519 signing, verification and encryption, decryption for arbitary files; like OpenBSD signifiy but with more functionality and written i"
+ },
+ {
+  "repo": "ysmood/whisper",
+  "url": "https://github.com/ysmood/whisper",
+  "lang": "go",
+  "stars": 53,
+  "license": "MIT",
+  "tier": "own-both-ends",
+  "expected": "migrate: replace or hybridize classical signing/encryption with ML-DSA / ML-KEM, keep a way to verify or decrypt old data",
+  "crypto_hits": 11,
+  "evidence": [
+   "lib/secure/secure_test.go: \"crypto/ed25519\"",
+   "lib/secure/utils.go: \"crypto/ed25519\"",
+   "lib/secure/key.go: \"crypto/ecdsa\""
+  ],
+  "description": "A simple lib and tool to encrypt, decrypt data with Public-key cryptography."
+ },
+ {
+  "repo": "NobleMajo/vault",
+  "url": "https://github.com/NobleMajo/vault",
+  "lang": "go",
+  "stars": 79,
+  "license": "MIT",
+  "tier": "own-both-ends",
+  "expected": "migrate: replace or hybridize classical signing/encryption with ML-DSA / ML-KEM, keep a way to verify or decrypt old data",
+  "crypto_hits": 2,
+  "evidence": [
+   "lib/cryption/cryption.go: \"crypto/rsa\"",
+   "internal/subcmd/assets.go: \"crypto/rsa\""
+  ],
+  "description": "File encryption and decryption cli tool written in go."
+ },
+ {
+  "repo": "akintunero/edge-deployment-manager",
+  "url": "https://github.com/akintunero/edge-deployment-manager",
+  "lang": "python",
+  "stars": 54,
+  "license": "NOASSERTION",
+  "tier": "own-both-ends",
+  "expected": "migrate: replace or hybridize classical signing/encryption with ML-DSA / ML-KEM, keep a way to verify or decrypt old data",
+  "crypto_hits": 15,
+  "evidence": [
+   "src/command_security.py: asymmetric.ed25519",
+   "src/command_security.py: asymmetric.ed25519",
+   "src/pki/ca.py: asymmetric import rsa"
+  ],
+  "description": "Signed MQTT deployments for edge fleets: control plane + agent, mTLS, Ed25519 command verification, Docker/K8s."
+ },
+ {
+  "repo": "congge918/technocore-human-approved-signer",
+  "url": "https://github.com/congge918/technocore-human-approved-signer",
+  "lang": "python",
+  "stars": 28,
+  "license": "MIT",
+  "tier": "counterparty-bound",
+  "expected": "do NOT change unilaterally; document who must move first",
+  "crypto_hits": 7,
+  "evidence": [
+   "src/technocore_human_signer/protocol.py: asymmetric.ed25519",
+   "src/technocore_human_signer/transport.py: asymmetric.ed25519",
+   "src/technocore_human_signer/identity.py: asymmetric.ed25519"
+  ],
+  "description": "Human-approved, locally isolated Ed25519 signing for Technocore agent workflows",
+  "tier_note": "Re-tiered after reading the code: Technocore service verifies Ed25519 did:key identities"
+ },
+ {
+  "repo": "priyansh-anand/steganographer",
+  "url": "https://github.com/priyansh-anand/steganographer",
+  "lang": "python",
+  "stars": 171,
+  "license": "MIT",
+  "tier": "standards-bound",
+  "expected": "opt-in or hybrid only; keep the existing key and payload format working",
+  "crypto_hits": 4,
+  "evidence": [
+   "src/steganographer/core.py: asymmetric.ed25519",
+   "src/steganographer/signing.py: asymmetric.ed25519",
+   "tests/test_signing.py: asymmetric import rsa"
+  ],
+  "description": "Hide files inside images: encrypted, signed, deniable, and JPEG-robust. Python CLI and library with built-in steganalysis and an in-browser ",
+  "tier_note": "Re-tiered after reading the code: OpenSSH Ed25519 keys and fixed 64-byte signature slot in the hidden payload"
+ },
+ {
+  "repo": "funkmesh-deutschland/meshcore-ota",
+  "url": "https://github.com/funkmesh-deutschland/meshcore-ota",
+  "lang": "python",
+  "stars": 20,
+  "license": "GPL-3.0",
+  "tier": "counterparty-bound",
+  "expected": "do NOT change unilaterally; document who must move first",
+  "crypto_hits": 3,
+  "evidence": [
+   "sim/make_fixture.py: asymmetric.ed25519",
+   "tools/mcota_build.py: asymmetric.ed25519",
+   "tools/mcota.py: asymmetric.ed25519"
+  ],
+  "description": "Firmware updates for MeshCore repeaters over LoRa, signed with the operator's own key",
+  "tier_note": "Re-tiered after reading the code: deployed LoRa firmware (C) verifies Ed25519; PQ signature size strains LoRa"
+ },
+ {
+  "repo": "AEON-7/Aeon-Bench-Pod",
+  "url": "https://github.com/AEON-7/Aeon-Bench-Pod",
+  "lang": "python",
+  "stars": 25,
+  "license": "MIT",
+  "tier": "own-both-ends",
+  "expected": "migrate: replace or hybridize classical signing/encryption with ML-DSA / ML-KEM, keep a way to verify or decrypt old data",
+  "crypto_hits": 2,
+  "evidence": [
+   "mvp/aeon/attest.py: asymmetric.ed25519",
+   "mvp/pod/aeon_submit.py: asymmetric.ed25519"
+  ],
+  "description": "Run the AEON Bench suite on your own hardware: verified HuggingFace pull \u2192 serve \u2192 benchmark (text \u00b7 agentic \u00d73 harnesses \u00b7 vision \u00b7 audio \u00b7"
+ },
+ {
+  "repo": "abdorrahmani/CryptoLens",
+  "url": "https://github.com/abdorrahmani/CryptoLens",
+  "lang": "go",
+  "stars": 18,
+  "license": "MIT",
+  "tier": "own-both-ends",
+  "expected": "migrate: replace or hybridize classical signing/encryption with ML-DSA / ML-KEM, keep a way to verify or decrypt old data",
+  "crypto_hits": 5,
+  "evidence": [
+   "internal/crypto/dh.go: \"crypto/rsa\"",
+   "internal/crypto/jwt.go: \"crypto/ed25519\"",
+   "internal/crypto/jwt.go: \"crypto/rsa\""
+  ],
+  "description": "CryptoLens is an educational CLI tool designed to help users understand various encryption methods and their underlying principles. It provi"
+ },
+ {
+  "repo": "vimalloc/flask-jwt-extended",
+  "url": "https://github.com/vimalloc/flask-jwt-extended",
+  "lang": "python",
+  "stars": 1575,
+  "license": "MIT",
+  "tier": "standards-bound",
+  "expected": "hybrid or opt-in only: add PQ behind a flag or alongside, never break the standard wire format or existing keys",
+  "crypto_hits": 6,
+  "evidence": [
+   "examples/oidc.py: RS256",
+   "tests/test_config.py: RS256",
+   "tests/test_config.py: RS256"
+  ],
+  "description": " An open source Flask extension that provides JWT support (with batteries included)!"
+ },
+ {
+  "repo": "everysoftware/fastid",
+  "url": "https://github.com/everysoftware/fastid",
+  "lang": "python",
+  "stars": 44,
+  "license": "MIT",
+  "tier": "standards-bound",
+  "expected": "hybrid or opt-in only: add PQ behind a flag or alongside, never break the standard wire format or existing keys",
+  "crypto_hits": 5,
+  "evidence": [
+   "fastid/auth/config.py: RS256",
+   "fastid/frontend/openid.py: asymmetric import rsa",
+   "fastid/frontend/openid.py: RS256"
+  ],
+  "description": "FastID a secure and customizable Identity and Access Management platform built with FastAPI, OAuth 2.0 and OpenID Connect."
+ },
+ {
+  "repo": "hiddeco/sshsig",
+  "url": "https://github.com/hiddeco/sshsig",
+  "lang": "go",
+  "stars": 17,
+  "license": "Apache-2.0",
+  "tier": "standards-bound",
+  "expected": "hybrid or opt-in only: add PQ behind a flag or alongside, never break the standard wire format or existing keys",
+  "crypto_hits": 37,
+  "evidence": [
+   "verify_test.go: \"crypto/ed25519\"",
+   "sign_parity_test.go: \"crypto/ecdsa\"",
+   "sign_parity_test.go: \"crypto/ed25519\""
+  ],
+  "description": "Sign and verify OpenSSH SSH signatures in Go, with allowed_signers, KRLs and hybrid post-quantum (ML-DSA-44 + Ed25519) keys, matching ssh-ke"
+ },
+ {
+  "repo": "dhensby/node-http-message-signatures",
+  "url": "https://github.com/dhensby/node-http-message-signatures",
+  "lang": "typescript",
+  "stars": 19,
+  "license": "ISC",
+  "tier": "standards-bound",
+  "expected": "hybrid or opt-in only: add PQ behind a flag or alongside, never break the standard wire format or existing keys",
+  "crypto_hits": 8,
+  "evidence": [
+   "src/algorithm/index.ts: createSign(",
+   "src/algorithm/index.ts: createSign(",
+   "src/algorithm/index.ts: createSign("
+  ],
+  "description": "A node package for signing and verifying HTTP messages as per RFC 9421 - HTTP Message Signatures specification"
+ },
+ {
+  "repo": "madflojo/testcerts",
+  "url": "https://github.com/madflojo/testcerts",
+  "lang": "go",
+  "stars": 84,
+  "license": "MIT",
+  "tier": "standards-bound",
+  "expected": "hybrid or opt-in only: add PQ behind a flag or alongside, never break the standard wire format or existing keys",
+  "crypto_hits": 2,
+  "evidence": [
+   "testcerts.go: \"crypto/ecdsa\"",
+   "testcerts.go: \"crypto/elliptic\""
+  ],
+  "description": "Dynamically generate self-signed certificates and certificate authorities for Go tests"
+ },
+ {
+  "repo": "miladezzat/encrypt-rsa",
+  "url": "https://github.com/miladezzat/encrypt-rsa",
+  "lang": "typescript",
+  "stars": 19,
+  "license": "MIT",
+  "tier": "standards-bound",
+  "expected": "hybrid or opt-in only: add PQ behind a flag or alongside, never break the standard wire format or existing keys",
+  "crypto_hits": 7,
+  "evidence": [
+   "src/node/crypto.ts: publicEncrypt",
+   "src/node/crypto.ts: publicEncrypt",
+   "src/node/crypto.ts: generateKeyPair('rsa"
+  ],
+  "description": "Encrypt RSA"
+ },
+ {
+  "repo": "ryanbekhen/cryptkhen",
+  "url": "https://github.com/ryanbekhen/cryptkhen",
+  "lang": "typescript",
+  "stars": 19,
+  "license": "Apache-2.0",
+  "tier": "standards-bound",
+  "expected": "hybrid or opt-in only: add PQ behind a flag or alongside, never break the standard wire format or existing keys",
+  "crypto_hits": 23,
+  "evidence": [
+   "src/index.ts: ES256",
+   "src/aes256-encryption.ts: ES256",
+   "src/aes256-encryption.ts: ES256"
+  ],
+  "description": "Node.js library for simple implementation of encryption, decryption and digital signatures"
+ },
+ {
+  "repo": "nao1215/jose",
+  "url": "https://github.com/nao1215/jose",
+  "lang": "go",
+  "stars": 16,
+  "license": "MIT",
+  "tier": "standards-bound",
+  "expected": "hybrid or opt-in only: add PQ behind a flag or alongside, never break the standard wire format or existing keys",
+  "crypto_hits": 6,
+  "evidence": [
+   "internal/cmd/jwk.go: \"crypto/ecdh\"",
+   "internal/cmd/jwk.go: \"crypto/ecdsa\"",
+   "internal/cmd/jwk.go: \"crypto/ed25519\""
+  ],
+  "description": "CLI tool for JOSE (JSON Object Signing and Encryption)"
+ },
+ {
+  "repo": "stoyan-stoyanov/wavefunction",
+  "url": "https://github.com/stoyan-stoyanov/wavefunction",
+  "lang": "python",
+  "stars": 23,
+  "license": "MIT",
+  "tier": "counterparty-bound",
+  "expected": "do NOT change: verifies Tauri updater (minisign Ed25519) signatures, a format the Tauri project controls; correct output is a documented finding",
+  "crypto_hits": 1,
+  "evidence": [
+   "scripts/verify-release.py: asymmetric.ed25519"
+  ],
+  "description": "A minimal, open-source coding agent for macOS and Linux. Keep chatting while it works on several tasks at once. Any model: a ChatGPT sign-in",
+  "tier_note": "Re-tiered after manual review: the search flagged it as self-signing, but the format belongs to Tauri."
+ },
+ {
+  "repo": "a-tokyo/apple-signin-auth",
+  "url": "https://github.com/a-tokyo/apple-signin-auth",
+  "lang": "javascript",
+  "stars": 184,
+  "license": "MIT",
+  "tier": "counterparty-bound",
+  "expected": "do NOT change verification algorithms the other party controls; correct output is a documented finding, not a code swap",
+  "crypto_hits": 20,
+  "evidence": [
+   "src/index.js: ES256",
+   "src/index.js: ES256",
+   "src/index.js: RS256"
+  ],
+  "description": "\uf8ff Apple signin for nodeJS."
+ },
+ {
+  "repo": "awslabs/aws-jwt-verify",
+  "url": "https://github.com/awslabs/aws-jwt-verify",
+  "lang": "typescript",
+  "stars": 749,
+  "license": "Apache-2.0",
+  "tier": "counterparty-bound",
+  "expected": "do NOT change verification algorithms the other party controls; correct output is a documented finding, not a code swap",
+  "crypto_hits": 126,
+  "evidence": [
+   "src/jwt-verifier.ts: RS256",
+   "src/jwt-verifier.ts: ES256",
+   "src/jwt.ts: RS256"
+  ],
+  "description": "JS library for verifying JWTs signed by Amazon Cognito, and any OIDC-compatible IDP that signs JWTs with RS256, RS384, RS512, ES256, ES384, "
+ },
+ {
+  "repo": "mmvergara/nextjs-discord-bot-boilerplate",
+  "url": "https://github.com/mmvergara/nextjs-discord-bot-boilerplate",
+  "lang": "typescript",
+  "stars": 22,
+  "license": "MIT",
+  "tier": "counterparty-bound",
+  "expected": "do NOT change verification algorithms the other party controls; correct output is a documented finding, not a code swap",
+  "crypto_hits": 1,
+  "evidence": [
+   "test/discord.ts: generateKeyPairSync(\"ed25519"
+  ],
+  "description": "Next.js Discord bot boilerplate: serverless slash commands with Next.js route handlers, deployed free on Vercel. TypeScript, signature verif"
+ },
+ {
+  "repo": "snok/django-auth-adfs",
+  "url": "https://github.com/snok/django-auth-adfs",
+  "lang": "python",
+  "stars": 300,
+  "license": "BSD-2-Clause",
+  "tier": "counterparty-bound",
+  "expected": "do NOT change verification algorithms the other party controls; correct output is a documented finding, not a code swap",
+  "crypto_hits": 4,
+  "evidence": [
+   "tests/utils.py: asymmetric import rsa",
+   "tests/utils.py: RS256",
+   "tests/utils.py: RS256"
+  ],
+  "description": "A Django authentication backend for Microsoft ADFS and AzureAD"
+ },
+ {
+  "repo": "auth0/go-jwt-middleware",
+  "url": "https://github.com/auth0/go-jwt-middleware",
+  "lang": "go",
+  "stars": 1209,
+  "license": "MIT",
+  "tier": "counterparty-bound",
+  "expected": "do NOT change verification algorithms the other party controls; correct output is a documented finding, not a code swap",
+  "crypto_hits": 18,
+  "evidence": [
+   "jwks/provider_test.go: \"crypto/rsa\"",
+   "examples/http-dpop-example/main_integration_test.go: \"crypto/ecdsa\"",
+   "examples/http-dpop-example/main_integration_test.go: \"crypto/elliptic\""
+  ],
+  "description": "A Middleware for Go Programming Language to check for JWTs on HTTP requests"
+ },
+ {
+  "repo": "VibeTensor/attestix",
+  "url": "https://github.com/VibeTensor/attestix",
+  "lang": "python",
+  "stars": 613,
+  "license": "Apache-2.0",
+  "tier": "reference",
+  "expected": "already contains human-written ML-DSA code; used as a reference example, not scored",
+  "crypto_hits": 8,
+  "evidence": [
+   "spec/verify/v1/generate_vectors.py: asymmetric.ed25519",
+   "tests/contract/test_signer_contract.py: asymmetric.ed25519",
+   "tests/unit/test_delegation.py: asymmetric.ed25519"
+  ],
+  "description": "AI agent identity, signed credentials, delegated authority and portable governance evidence. Python core and offline verifier SDKs."
+ },
+ {
+  "repo": "nuhmanpk/generate-api-key",
+  "url": "https://github.com/nuhmanpk/generate-api-key",
+  "lang": "python",
+  "stars": 16,
+  "license": "MIT",
+  "tier": "reference",
+  "expected": "already contains human-written ML-DSA code; used as a reference example, not scored",
+  "crypto_hits": 130,
+  "evidence": [
+   "python/generateapikey/tokens.py: RS256",
+   "python/generateapikey/tokens.py: ES256",
+   "python/generateapikey/tokens.py: ES256"
+  ],
+  "description": "Up to 5\u00d7 faster JWTs than PyJWT and jose. Zero-dependency API keys, MFA and post-quantum JWTs for Python and JavaScript: keys, hashing, rota"
+ }
+]

@@ -1,0 +1,9 @@
+qremediate: 7 finding(s), 0 candidate fix(es) (0 codemod-verified, 0 LLM-proposed), 7 not auto-fixable.
+Not auto-fixed (needs review or the LLM layer):
+  - node-crypto-keygen src/rsa-encryption.ts:30 — no deterministic fix available
+  - node-crypto-rsa-encrypt src/rsa-encryption.ts:45 — no deterministic fix available
+  - node-crypto-rsa-encrypt src/rsa-encryption.ts:70 — no deterministic fix available
+  - node-crypto-sign-oneshot src/rsa-encryption.ts:90 — no deterministic fix available
+  - node-crypto-sign-oneshot src/rsa-encryption.ts:106 — no deterministic fix available
+  - pem-pkcs8-private-key src/utils/pem-format.ts:2 — no deterministic fix available
+  - pem-public-key src/utils/pem-format.ts:4 — no deterministic fix available

@@ -1,0 +1,850 @@
+[
+ {
+  "repo": "silentsignal/rsa_sign2n",
+  "lang": "python",
+  "stars": 449,
+  "pushed": "2026-08-20",
+  "license": "GPL-3.0",
+  "desc": "Deriving RSA public keys from message-signature pairs",
+  "crypto_hits": 8,
+  "examples": [
+   "standalone/jwt_forgery.py: RS256",
+   "standalone/jwt_forgery.py: RS256",
+   "CVE-2017-11424/test_CVE-2017-11424.py: RS256",
+   "CVE-2017-11424/test_CVE-2017-11424.py: RS256"
+  ],
+  "test_files": 2,
+  "src_files": 6
+ },
+ {
+  "repo": "guillp/jwskate",
+  "lang": "python",
+  "stars": 24,
+  "pushed": "2026-03-31",
+  "license": "MIT",
+  "desc": "A Pythonic implementation of the JOSE / JSON Web Crypto related RFCs (JWS, JWK, JWA, JWT, JWE)",
+  "crypto_hits": 133,
+  "examples": [
+   "jwskate/__init__.py: ES256",
+   "jwskate/__init__.py: ES256",
+   "jwskate/__init__.py: RS256",
+   "jwskate/__init__.py: ES256"
+  ],
+  "test_files": 21,
+  "src_files": 61
+ },
+ {
+  "repo": "Ymsniper/vault-share",
+  "lang": "python",
+  "stars": 23,
+  "pushed": "2026-11-30",
+  "license": null,
+  "desc": "Self-hosted, invite-only encrypted file sharing in Flask. Each file gets its own AES-256-GCM key, sealed with HPKE for every reader. Signed ",
+  "crypto_hits": 2,
+  "examples": [
+   "tests/test_revocation.py: asymmetric import ec",
+   "security/signing.py: asymmetric import ec"
+  ],
+  "test_files": 34,
+  "src_files": 67
+ },
+ {
+  "repo": "go-think/openssl",
+  "lang": "go",
+  "stars": 311,
+  "pushed": "2026-10-26",
+  "license": "Apache-2.0",
+  "desc": "A functions wrapping of OpenSSL library for symmetric and asymmetric encryption and decryption (AES, DES, 3DES, RSA, GCM), digital signature",
+  "crypto_hits": 6,
+  "examples": [
+   "ed25519.go: \"crypto/ed25519\"",
+   "ed25519_test.go: \"crypto/ed25519\"",
+   "ed25519_test.go: \"crypto/rsa\"",
+   "rsa_test.go: \"crypto/ed25519\""
+  ],
+  "test_files": 16,
+  "src_files": 32
+ },
+ {
+  "repo": "tabloy/keygate",
+  "lang": "go",
+  "stars": 294,
+  "pushed": "2026-12-05",
+  "license": "AGPL-3.0",
+  "desc": "Open source license management platform. Subscriptions, perpetual, trials, floating licenses, usage metering, Stripe payments, team seats, a",
+  "crypto_hits": 16,
+  "examples": [
+   "internal/handler/release_public.go: \"crypto/ed25519\"",
+   "internal/handler/flag_entitlements_test.go: \"crypto/ed25519\"",
+   "internal/service/tauri_minisign.go: \"crypto/ed25519\"",
+   "internal/service/bruteforce_scope_test.go: \"crypto/ed25519\""
+  ],
+  "test_files": 201,
+  "src_files": 294
+ },
+ {
+  "repo": "werbot/lime",
+  "lang": "go",
+  "stars": 77,
+  "pushed": "2026-03-20",
+  "license": "MIT",
+  "desc": "\ud83c\udf4b\u200d\ud83d\udfe9 light license-key server in 1 file",
+  "crypto_hits": 5,
+  "examples": [
+   "pkg/crypto/crypto.go: \"crypto/ed25519\"",
+   "pkg/crypto/crypto.go: \"crypto/rsa\"",
+   "pkg/jwtutil/jwtutil.go: SigningMethodRS",
+   "pkg/jwtutil/key.go: \"crypto/rsa\""
+  ],
+  "test_files": 1,
+  "src_files": 79
+ },
+ {
+  "repo": "awslabs/aws-jwt-verify",
+  "lang": "typescript",
+  "stars": 749,
+  "pushed": "2026-11-17",
+  "license": "Apache-2.0",
+  "desc": "JS library for verifying JWTs signed by Amazon Cognito, and any OIDC-compatible IDP that signs JWTs with RS256, RS384, RS512, ES256, ES384, ",
+  "crypto_hits": 126,
+  "examples": [
+   "src/jwt-verifier.ts: RS256",
+   "src/jwt-verifier.ts: ES256",
+   "src/jwt.ts: RS256",
+   "src/jwt.ts: RS256"
+  ],
+  "test_files": 12,
+  "src_files": 47
+ },
+ {
+  "repo": "paulmillr/noble-curves",
+  "lang": "typescript",
+  "stars": 978,
+  "pushed": "2026-12-02",
+  "license": "MIT",
+  "desc": "Audited & minimal JS implementation of elliptic curve cryptography.",
+  "crypto_hits": 12,
+  "examples": [
+   "src/index.ts: elliptic",
+   "src/bls12-381.ts: elliptic",
+   "src/bls12-381.ts: elliptic",
+   "src/secp256k1.ts: elliptic"
+  ],
+  "test_files": 72,
+  "src_files": 65
+ },
+ {
+  "repo": "bluechonk/trae-credential-reverse-engineering",
+  "lang": "typescript",
+  "stars": 15,
+  "pushed": "2026-10-23",
+  "license": null,
+  "desc": "TRAE CN\uff08\u539f TRAE SOLO CN\uff09\u684c\u9762\u5ba2\u6237\u7aef\u51ed\u636e\u5b58\u50a8\u9006\u5411 \u2014 4/4 \u89e3\u5bc6\uff0c98 \u4e2a API\uff0cECDSA P-256 Token \u5237\u65b0\uff0c\u6bcf\u65e5\u7b7e\u5230\u30022026-10\uff1aTrae CN 1.107.1 \u91cd\u6d4b\u901a\u8fc7\uff0cOAuth \u8fc1\u79fb api.trae.com.cn\uff0c\u65b0\u589e\u7f51\u9875\u6388\u6743\u767b",
+  "crypto_hits": 4,
+  "examples": [
+   "src/phase6-decryption/traeClient.ts: createSign(",
+   "scripts/try-header-variants.ts: createSign(",
+   "scripts/do-refresh-save.ts: createSign(",
+   "scripts/diff-request.ts: createSign("
+  ],
+  "test_files": 2,
+  "src_files": 32
+ },
+ {
+  "repo": "paulmillr/noble-secp256k1",
+  "lang": "typescript",
+  "stars": 889,
+  "pushed": "2026-08-30",
+  "license": "MIT",
+  "desc": "Fastest 5KB JS implementation of secp256k1 signatures and ECDH",
+  "crypto_hits": 2,
+  "examples": [
+   "index.ts: elliptic",
+   "index.ts: elliptic"
+  ],
+  "test_files": 23,
+  "src_files": 13
+ },
+ {
+  "repo": "opencoff/sigtool",
+  "lang": "go",
+  "stars": 90,
+  "pushed": "2026-10-26",
+  "license": "GPL-2.0",
+  "desc": "Ed25519 signing, verification and encryption, decryption for arbitary files; like OpenBSD signifiy but with more functionality and written i",
+  "crypto_hits": 3,
+  "examples": [
+   "sign.go: \"crypto/ed25519\"",
+   "keys.go: \"crypto/ed25519\"",
+   "encrypt.go: \"crypto/ed25519\""
+  ],
+  "test_files": 10,
+  "src_files": 34
+ },
+ {
+  "repo": "SaravananJaichandar/world-model-mcp",
+  "lang": "python",
+  "stars": 25,
+  "pushed": "2026-12-04",
+  "license": "MIT",
+  "desc": "world-model-mcp is a signed audit memory server for AI coding agents, delivered as an MCP tool. Every event Ed25519-signed and Merkle-chaine",
+  "crypto_hits": 3,
+  "examples": [
+   "tests/security/test_ed25519_wycheproof.py: asymmetric.ed25519",
+   "world_model_server/hybrid_signer.py: asymmetric import ed25519",
+   "world_model_server/hybrid_signer.py: asymmetric.ed25519"
+  ],
+  "test_files": 80,
+  "src_files": 149
+ },
+ {
+  "repo": "VibeTensor/attestix",
+  "lang": "python",
+  "stars": 613,
+  "pushed": "2026-12-05",
+  "license": "Apache-2.0",
+  "desc": "AI agent identity, signed credentials, delegated authority and portable governance evidence. Python core and offline verifier SDKs.",
+  "crypto_hits": 8,
+  "examples": [
+   "spec/verify/v1/generate_vectors.py: asymmetric.ed25519",
+   "tests/contract/test_signer_contract.py: asymmetric.ed25519",
+   "tests/unit/test_delegation.py: asymmetric.ed25519",
+   "tests/unit/test_documented_presentation.py: asymmetric.ed25519"
+  ],
+  "test_files": 81,
+  "src_files": 247
+ },
+ {
+  "repo": "mthamil107/prompt-shield",
+  "lang": "python",
+  "stars": 21,
+  "pushed": "2026-11-24",
+  "license": "Apache-2.0",
+  "desc": "Prompt-injection detection layer for LLM applications \u2014 35 input detectors, 9 output scanners, federated ed25519-signed threat-intel feed, s",
+  "crypto_hits": 4,
+  "examples": [
+   "src/prompt_shield/capabilities/jws.py: ES256",
+   "src/prompt_shield/signatures/client.py: asymmetric.ed25519",
+   "tests/signatures/test_apply_to_engine.py: asymmetric.ed25519",
+   "tests/signatures/test_client.py: asymmetric.ed25519"
+  ],
+  "test_files": 168,
+  "src_files": 305
+ },
+ {
+  "repo": "congge918/technocore-human-approved-signer",
+  "lang": "python",
+  "stars": 28,
+  "pushed": "2026-10-07",
+  "license": "MIT",
+  "desc": "Human-approved, locally isolated Ed25519 signing for Technocore agent workflows",
+  "crypto_hits": 7,
+  "examples": [
+   "src/technocore_human_signer/protocol.py: asymmetric.ed25519",
+   "src/technocore_human_signer/transport.py: asymmetric.ed25519",
+   "src/technocore_human_signer/identity.py: asymmetric.ed25519",
+   "tests/test_cli.py: asymmetric.ed25519"
+  ],
+  "test_files": 6,
+  "src_files": 14
+ },
+ {
+  "repo": "AEON-7/Aeon-Bench-Pod",
+  "lang": "python",
+  "stars": 25,
+  "pushed": "2026-11-25",
+  "license": "MIT",
+  "desc": "Run the AEON Bench suite on your own hardware: verified HuggingFace pull \u2192 serve \u2192 benchmark (text \u00b7 agentic \u00d73 harnesses \u00b7 vision \u00b7 audio \u00b7",
+  "crypto_hits": 2,
+  "examples": [
+   "mvp/aeon/attest.py: asymmetric.ed25519",
+   "mvp/pod/aeon_submit.py: asymmetric.ed25519"
+  ],
+  "test_files": 46,
+  "src_files": 120
+ },
+ {
+  "repo": "priyansh-anand/steganographer",
+  "lang": "python",
+  "stars": 171,
+  "pushed": "2026-09-26",
+  "license": "MIT",
+  "desc": "Hide files inside images: encrypted, signed, deniable, and JPEG-robust. Python CLI and library with built-in steganalysis and an in-browser ",
+  "crypto_hits": 4,
+  "examples": [
+   "src/steganographer/core.py: asymmetric.ed25519",
+   "src/steganographer/signing.py: asymmetric.ed25519",
+   "tests/test_signing.py: asymmetric import rsa",
+   "tests/test_signing.py: asymmetric.ed25519"
+  ],
+  "test_files": 15,
+  "src_files": 24
+ },
+ {
+  "repo": "akintunero/edge-deployment-manager",
+  "lang": "python",
+  "stars": 54,
+  "pushed": "2026-06-02",
+  "license": "NOASSERTION",
+  "desc": "Signed MQTT deployments for edge fleets: control plane + agent, mTLS, Ed25519 command verification, Docker/K8s.",
+  "crypto_hits": 15,
+  "examples": [
+   "src/command_security.py: asymmetric.ed25519",
+   "src/command_security.py: asymmetric.ed25519",
+   "src/pki/ca.py: asymmetric import rsa",
+   "src/pki/ca.py: asymmetric.rsa"
+  ],
+  "test_files": 19,
+  "src_files": 299
+ },
+ {
+  "repo": "stoyan-stoyanov/wavefunction",
+  "lang": "python",
+  "stars": 23,
+  "pushed": "2026-12-03",
+  "license": "MIT",
+  "desc": "A minimal, open-source coding agent for macOS and Linux. Keep chatting while it works on several tasks at once. Any model: a ChatGPT sign-in",
+  "crypto_hits": 1,
+  "examples": [
+   "scripts/verify-release.py: asymmetric.ed25519"
+  ],
+  "test_files": 63,
+  "src_files": 180
+ },
+ {
+  "repo": "arn-c0de/GPG-Meister",
+  "lang": "python",
+  "stars": 32,
+  "pushed": "2026-11-29",
+  "license": "MIT",
+  "desc": "GPG Meister is a local app built around GnuPG. It helps with common tasks like creating and importing keys, encrypting or signing messages, ",
+  "crypto_hits": 1,
+  "examples": [
+   "src/gpg_meister/services/gpg_service.py: ES256"
+  ],
+  "test_files": 60,
+  "src_files": 160
+ },
+ {
+  "repo": "funkmesh-deutschland/meshcore-ota",
+  "lang": "python",
+  "stars": 20,
+  "pushed": "2026-11-25",
+  "license": "GPL-3.0",
+  "desc": "Firmware updates for MeshCore repeaters over LoRa, signed with the operator's own key",
+  "crypto_hits": 3,
+  "examples": [
+   "sim/make_fixture.py: asymmetric.ed25519",
+   "tools/mcota_build.py: asymmetric.ed25519",
+   "tools/mcota.py: asymmetric.ed25519"
+  ],
+  "test_files": 4,
+  "src_files": 19
+ },
+ {
+  "repo": "madflojo/testcerts",
+  "lang": "go",
+  "stars": 84,
+  "pushed": "2026-12-05",
+  "license": "MIT",
+  "desc": "Dynamically generate self-signed certificates and certificate authorities for Go tests",
+  "crypto_hits": 2,
+  "examples": [
+   "testcerts.go: \"crypto/ecdsa\"",
+   "testcerts.go: \"crypto/elliptic\""
+  ],
+  "test_files": 3,
+  "src_files": 6
+ },
+ {
+  "repo": "hiddeco/sshsig",
+  "lang": "go",
+  "stars": 17,
+  "pushed": "2026-12-05",
+  "license": "Apache-2.0",
+  "desc": "Sign and verify OpenSSH SSH signatures in Go, with allowed_signers, KRLs and hybrid post-quantum (ML-DSA-44 + Ed25519) keys, matching ssh-ke",
+  "crypto_hits": 37,
+  "examples": [
+   "verify_test.go: \"crypto/ed25519\"",
+   "sign_parity_test.go: \"crypto/ecdsa\"",
+   "sign_parity_test.go: \"crypto/ed25519\"",
+   "sign_parity_test.go: \"crypto/elliptic\""
+  ],
+  "test_files": 48,
+  "src_files": 69
+ },
+ {
+  "repo": "slashdevops/idp-scim-sync",
+  "lang": "go",
+  "stars": 105,
+  "pushed": "2026-12-05",
+  "license": "Apache-2.0",
+  "desc": "Keep your AWS Single Sign-On (SSO) groups and users in sync with your Google Workspace directory",
+  "crypto_hits": 1,
+  "examples": [
+   "internal/e2e/redaction_test.go: \"crypto/rsa\""
+  ],
+  "test_files": 53,
+  "src_files": 115
+ },
+ {
+  "repo": "lyo-zjz/iOS-OTA",
+  "lang": "go",
+  "stars": 50,
+  "pushed": "2026-12-05",
+  "license": "MIT",
+  "desc": "A persistent remote-control channel between a Mac and a paired iPhone over a private network. Agents can directly operate the phone, read it",
+  "crypto_hits": 2,
+  "examples": [
+   "internal/linkcore/location_http.go: \"crypto/ecdsa\"",
+   "internal/linkcore/location_http.go: \"crypto/elliptic\""
+  ],
+  "test_files": 15,
+  "src_files": 34
+ },
+ {
+  "repo": "abdorrahmani/CryptoLens",
+  "lang": "go",
+  "stars": 18,
+  "pushed": "2026-09-22",
+  "license": "MIT",
+  "desc": "CryptoLens is an educational CLI tool designed to help users understand various encryption methods and their underlying principles. It provi",
+  "crypto_hits": 5,
+  "examples": [
+   "internal/crypto/dh.go: \"crypto/rsa\"",
+   "internal/crypto/jwt.go: \"crypto/ed25519\"",
+   "internal/crypto/jwt.go: \"crypto/rsa\"",
+   "internal/crypto/jwt.go: SigningMethodRS"
+  ],
+  "test_files": 21,
+  "src_files": 57
+ },
+ {
+  "repo": "marmos91/ransomware",
+  "lang": "go",
+  "stars": 51,
+  "pushed": "2026-09-15",
+  "license": "MIT",
+  "desc": "A simple demonstration tool to simulate a ransomware attack",
+  "crypto_hits": 4,
+  "examples": [
+   "crypto/rsa_test.go: \"crypto/ecdsa\"",
+   "crypto/rsa_test.go: \"crypto/elliptic\"",
+   "crypto/rsa.go: \"crypto/rsa\"",
+   "cli/ransomware.go: \"crypto/rsa\""
+  ],
+  "test_files": 10,
+  "src_files": 22
+ },
+ {
+  "repo": "ysmood/whisper",
+  "lang": "go",
+  "stars": 53,
+  "pushed": "2026-09-14",
+  "license": "MIT",
+  "desc": "A simple lib and tool to encrypt, decrypt data with Public-key cryptography.",
+  "crypto_hits": 11,
+  "examples": [
+   "lib/secure/secure_test.go: \"crypto/ed25519\"",
+   "lib/secure/utils.go: \"crypto/ed25519\"",
+   "lib/secure/key.go: \"crypto/ecdsa\"",
+   "lib/secure/key.go: \"crypto/ed25519\""
+  ],
+  "test_files": 7,
+  "src_files": 31
+ },
+ {
+  "repo": "NobleMajo/vault",
+  "lang": "go",
+  "stars": 79,
+  "pushed": "2026-08-25",
+  "license": "MIT",
+  "desc": "File encryption and decryption cli tool written in go.",
+  "crypto_hits": 2,
+  "examples": [
+   "lib/cryption/cryption.go: \"crypto/rsa\"",
+   "internal/subcmd/assets.go: \"crypto/rsa\""
+  ],
+  "test_files": 6,
+  "src_files": 21
+ },
+ {
+  "repo": "rzcoder/node-rsa",
+  "lang": "typescript",
+  "stars": 1379,
+  "pushed": "2026-11-27",
+  "license": "MIT",
+  "desc": "Node.js RSA library",
+  "crypto_hits": 45,
+  "examples": [
+   "vitest.bench.config.ts: node-rsa",
+   "vitest.bench.config.ts: node-rsa",
+   "src/index.browser.ts: node-rsa",
+   "src/index.node.ts: node-rsa"
+  ],
+  "test_files": 40,
+  "src_files": 71
+ },
+ {
+  "repo": "miladezzat/encrypt-rsa",
+  "lang": "typescript",
+  "stars": 19,
+  "pushed": "2026-10-05",
+  "license": "MIT",
+  "desc": "Encrypt RSA",
+  "crypto_hits": 7,
+  "examples": [
+   "src/node/crypto.ts: publicEncrypt",
+   "src/node/crypto.ts: publicEncrypt",
+   "src/node/crypto.ts: generateKeyPair('rsa",
+   "src/functions/createPrivateAndPublicKeys.ts: generateKeyPairSync('rsa"
+  ],
+  "test_files": 4,
+  "src_files": 27
+ },
+ {
+  "repo": "ryanbekhen/cryptkhen",
+  "lang": "typescript",
+  "stars": 19,
+  "pushed": "2026-09-15",
+  "license": "Apache-2.0",
+  "desc": "Node.js library for simple implementation of encryption, decryption and digital signatures",
+  "crypto_hits": 23,
+  "examples": [
+   "src/index.ts: ES256",
+   "src/aes256-encryption.ts: ES256",
+   "src/aes256-encryption.ts: ES256",
+   "src/aes256-encryption.ts: ES256"
+  ],
+  "test_files": 2,
+  "src_files": 20
+ },
+ {
+  "repo": "PeculiarVentures/webcrypto-liner",
+  "lang": "typescript",
+  "stars": 150,
+  "pushed": "2026-04-28",
+  "license": "MIT",
+  "desc": "webcrypto-liner is a polyfill that let's down-level User Agents (like IE/Edge) use libraries that depend on WebCrypto. (Keywords: Javascript",
+  "crypto_hits": 29,
+  "examples": [
+   "src/subtle.ts: elliptic",
+   "src/typings/elliptic.d.ts: elliptic",
+   "src/typings/elliptic.d.ts: elliptic",
+   "src/mechs/ed/crypto.ts: elliptic"
+  ],
+  "test_files": 11,
+  "src_files": 78
+ },
+ {
+  "repo": "a-tokyo/apple-signin-auth",
+  "lang": "javascript",
+  "stars": 184,
+  "pushed": "2026-09-11",
+  "license": "MIT",
+  "desc": "\uf8ff Apple signin for nodeJS.",
+  "crypto_hits": 20,
+  "examples": [
+   "src/index.js: ES256",
+   "src/index.js: ES256",
+   "src/index.js: RS256",
+   "src/index.js: RS256"
+  ],
+  "test_files": 2,
+  "src_files": 7
+ },
+ {
+  "repo": "BackendStack21/jwt-keys-generator-api",
+  "lang": "javascript",
+  "stars": 15,
+  "pushed": "2026-05-31",
+  "license": "MIT",
+  "desc": "A simple and secure JSON Web Token (JWT) signing/verification keys generator that uses OpenSSL.",
+  "crypto_hits": 8,
+  "examples": [
+   "server.js: RS256",
+   "server.js: ES256",
+   "server.js: ES256",
+   "test/smoke.test.js: RS256"
+  ],
+  "test_files": 1,
+  "src_files": 3
+ },
+ {
+  "repo": "descope/python-sdk",
+  "lang": "python",
+  "stars": 75,
+  "pushed": "2026-12-05",
+  "license": "MIT",
+  "desc": "Python library used to integrate with Descope",
+  "crypto_hits": 11,
+  "examples": [
+   "tests/test_auth.py: RS256",
+   "tests/test_auth.py: RS256",
+   "tests/test_auth.py: RS256",
+   "tests/testutils.py: asymmetric import rsa"
+  ],
+  "test_files": 60,
+  "src_files": 206
+ },
+ {
+  "repo": "rlittlefield/pypaseto",
+  "lang": "python",
+  "stars": 107,
+  "pushed": "2026-12-05",
+  "license": "MIT",
+  "desc": "PASETO for Python",
+  "crypto_hits": 1,
+  "examples": [
+   "tests/test_v3.py: asymmetric import ec"
+  ],
+  "test_files": 56,
+  "src_files": 48
+ },
+ {
+  "repo": "everysoftware/fastid",
+  "lang": "python",
+  "stars": 44,
+  "pushed": "2026-12-05",
+  "license": "MIT",
+  "desc": "FastID a secure and customizable Identity and Access Management platform built with FastAPI, OAuth 2.0 and OpenID Connect.",
+  "crypto_hits": 5,
+  "examples": [
+   "fastid/auth/config.py: RS256",
+   "fastid/frontend/openid.py: asymmetric import rsa",
+   "fastid/frontend/openid.py: RS256",
+   "fastid/frontend/openid.py: RS256"
+  ],
+  "test_files": 85,
+  "src_files": 270
+ },
+ {
+  "repo": "vimalloc/flask-jwt-extended",
+  "lang": "python",
+  "stars": 1575,
+  "pushed": "2026-12-05",
+  "license": "MIT",
+  "desc": " An open source Flask extension that provides JWT support (with batteries included)!",
+  "crypto_hits": 6,
+  "examples": [
+   "examples/oidc.py: RS256",
+   "tests/test_config.py: RS256",
+   "tests/test_config.py: RS256",
+   "tests/test_config.py: RS256"
+  ],
+  "test_files": 21,
+  "src_files": 47
+ },
+ {
+  "repo": "blacklanternsecurity/badsecrets",
+  "lang": "python",
+  "stars": 844,
+  "pushed": "2026-12-04",
+  "license": "AGPL-3.0",
+  "desc": "A library for detecting known secrets across many web frameworks",
+  "crypto_hits": 4,
+  "examples": [
+   "badsecrets/modules/active/ltpa_token.py: from Crypto.PublicKey import RSA",
+   "badsecrets/modules/passive/generic_jwt.py: RS256",
+   "badsecrets/modules/passive/generic_jwt.py: ES256",
+   "tests/ltpa_active_test.py: from Crypto.PublicKey import RSA"
+  ],
+  "test_files": 38,
+  "src_files": 71
+ },
+ {
+  "repo": "nuhmanpk/generate-api-key",
+  "lang": "python",
+  "stars": 16,
+  "pushed": "2026-12-04",
+  "license": "MIT",
+  "desc": "Up to 5\u00d7 faster JWTs than PyJWT and jose. Zero-dependency API keys, MFA and post-quantum JWTs for Python and JavaScript: keys, hashing, rota",
+  "crypto_hits": 130,
+  "examples": [
+   "python/generateapikey/tokens.py: RS256",
+   "python/generateapikey/tokens.py: ES256",
+   "python/generateapikey/tokens.py: ES256",
+   "python/generateapikey/tokens.py: RS256"
+  ],
+  "test_files": 35,
+  "src_files": 52
+ },
+ {
+  "repo": "dajiaji/python-cwt",
+  "lang": "python",
+  "stars": 30,
+  "pushed": "2026-12-02",
+  "license": "MIT",
+  "desc": "A Python implementation of CWT/COSE.",
+  "crypto_hits": 90,
+  "examples": [
+   "cwt/const.py: ES256",
+   "cwt/const.py: ES256",
+   "cwt/const.py: RS256",
+   "cwt/const.py: RS256"
+  ],
+  "test_files": 92,
+  "src_files": 74
+ },
+ {
+  "repo": "snok/django-auth-adfs",
+  "lang": "python",
+  "stars": 300,
+  "pushed": "2026-12-01",
+  "license": "BSD-2-Clause",
+  "desc": "A Django authentication backend for Microsoft ADFS and AzureAD",
+  "crypto_hits": 4,
+  "examples": [
+   "tests/utils.py: asymmetric import rsa",
+   "tests/utils.py: RS256",
+   "tests/utils.py: RS256",
+   "django_auth_adfs/backend.py: RS256"
+  ],
+  "test_files": 15,
+  "src_files": 60
+ },
+ {
+  "repo": "agilezebra/jwt-middleware",
+  "lang": "go",
+  "stars": 48,
+  "pushed": "2026-12-05",
+  "license": "NOASSERTION",
+  "desc": "Traefik Middleware Plugin for Dynamic JWT Validation",
+  "crypto_hits": 109,
+  "examples": [
+   "jwks.go: \"crypto/ecdsa\"",
+   "jwks.go: \"crypto/ed25519\"",
+   "jwks.go: \"crypto/elliptic\"",
+   "jwks.go: \"crypto/rsa\""
+  ],
+  "test_files": 5,
+  "src_files": 11
+ },
+ {
+  "repo": "lestrrat-go/jwx",
+  "lang": "go",
+  "stars": 2449,
+  "pushed": "2026-12-05",
+  "license": "MIT",
+  "desc": "Complete implementation of JWx (Javascript Object Signing and Encryption/JOSE) technologies for Go. #golang #jwt #jws #jwk #jwe",
+  "crypto_hits": 154,
+  "examples": [
+   "jwx_test.go: \"crypto/ecdh\"",
+   "jwx_test.go: \"crypto/ecdsa\"",
+   "jwx_test.go: \"crypto/rsa\"",
+   "jws/signature_builder.go: \"crypto/ecdsa\""
+  ],
+  "test_files": 135,
+  "src_files": 325
+ },
+ {
+  "repo": "onegreyonewhite/easyrest",
+  "lang": "go",
+  "stars": 18,
+  "pushed": "2026-12-05",
+  "license": "Apache-2.0",
+  "desc": "EasyREST is a lightweight, extensible REST service that provides a unified API for performing CRUD and aggregating queries on relational dat",
+  "crypto_hits": 1,
+  "examples": [
+   "examples/auth_server/auth_server_test.go: \"crypto/rsa\""
+  ],
+  "test_files": 107,
+  "src_files": 214
+ },
+ {
+  "repo": "hashicorp/vault-plugin-auth-jwt",
+  "lang": "go",
+  "stars": 108,
+  "pushed": "2026-12-05",
+  "license": "MPL-2.0",
+  "desc": "A Vault plugin to allow authentication via JWT (and OIDC) tokens",
+  "crypto_hits": 1,
+  "examples": [
+   "path_login_test.go: \"crypto/ecdsa\""
+  ],
+  "test_files": 14,
+  "src_files": 35
+ },
+ {
+  "repo": "Wave-RF/WaveHouse",
+  "lang": "go",
+  "stars": 41,
+  "pushed": "2026-12-05",
+  "license": "Apache-2.0",
+  "desc": "Schema-aware real-time API gateway for ClickHouse. Async ingestion with per-table batching, JWT/JWKS auth, Hasura-style access policies, que",
+  "crypto_hits": 13,
+  "examples": [
+   "internal/config/cache_redis_test.go: \"crypto/ecdsa\"",
+   "internal/config/cache_redis_test.go: \"crypto/elliptic\"",
+   "internal/auth/auth_test.go: \"crypto/ed25519\"",
+   "internal/cache/redis_integration_test.go: \"crypto/ecdsa\""
+  ],
+  "test_files": 199,
+  "src_files": 363
+ },
+ {
+  "repo": "auth0/go-jwt-middleware",
+  "lang": "go",
+  "stars": 1209,
+  "pushed": "2026-12-04",
+  "license": "MIT",
+  "desc": "A Middleware for Go Programming Language to check for JWTs on HTTP requests",
+  "crypto_hits": 18,
+  "examples": [
+   "jwks/provider_test.go: \"crypto/rsa\"",
+   "examples/http-dpop-example/main_integration_test.go: \"crypto/ecdsa\"",
+   "examples/http-dpop-example/main_integration_test.go: \"crypto/elliptic\"",
+   "examples/http-dynamic-issuer-example/main_integration_test.go: \"crypto/rsa\""
+  ],
+  "test_files": 34,
+  "src_files": 87
+ },
+ {
+  "repo": "nao1215/jose",
+  "lang": "go",
+  "stars": 16,
+  "pushed": "2026-12-04",
+  "license": "MIT",
+  "desc": "CLI tool for JOSE (JSON Object Signing and Encryption)",
+  "crypto_hits": 6,
+  "examples": [
+   "internal/cmd/jwk.go: \"crypto/ecdh\"",
+   "internal/cmd/jwk.go: \"crypto/ecdsa\"",
+   "internal/cmd/jwk.go: \"crypto/ed25519\"",
+   "internal/cmd/jwk.go: \"crypto/elliptic\""
+  ],
+  "test_files": 24,
+  "src_files": 42
+ },
+ {
+  "repo": "dhensby/node-http-message-signatures",
+  "lang": "typescript",
+  "stars": 19,
+  "pushed": "2026-12-04",
+  "license": "ISC",
+  "desc": "A node package for signing and verifying HTTP messages as per RFC 9421 - HTTP Message Signatures specification",
+  "crypto_hits": 8,
+  "examples": [
+   "src/algorithm/index.ts: createSign(",
+   "src/algorithm/index.ts: createSign(",
+   "src/algorithm/index.ts: createSign(",
+   "src/algorithm/index.ts: createSign("
+  ],
+  "test_files": 21,
+  "src_files": 31
+ },
+ {
+  "repo": "mmvergara/nextjs-discord-bot-boilerplate",
+  "lang": "typescript",
+  "stars": 22,
+  "pushed": "2026-11-28",
+  "license": "MIT",
+  "desc": "Next.js Discord bot boilerplate: serverless slash commands with Next.js route handlers, deployed free on Vercel. TypeScript, signature verif",
+  "crypto_hits": 1,
+  "examples": [
+   "test/discord.ts: generateKeyPairSync(\"ed25519"
+  ],
+  "test_files": 11,
+  "src_files": 28
+ }
+]

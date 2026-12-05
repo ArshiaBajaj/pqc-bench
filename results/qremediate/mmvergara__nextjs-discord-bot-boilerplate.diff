@@ -1,0 +1,4 @@
+qremediate: 2 finding(s), 0 candidate fix(es) (0 codemod-verified, 0 LLM-proposed), 2 not auto-fixable.
+Not auto-fixed (needs review or the LLM layer):
+  - node-crypto-keygen test/discord.ts:4 — no deterministic fix available
+  - node-crypto-sign-oneshot test/discord.ts:15 — no deterministic fix available

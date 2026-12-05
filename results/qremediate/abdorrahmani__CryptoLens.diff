@@ -1,0 +1,13 @@
+qremediate: 56 finding(s), 0 candidate fix(es) (0 codemod-verified, 0 LLM-proposed), 56 not auto-fixable.
+Not auto-fixed (needs review or the LLM layer):
+  - proxy-traefik-tls config/config.yaml:6 — no deterministic fix available
+  - proxy-traefik-tls config/config.yaml:11 — no deterministic fix available
+  - proxy-traefik-tls config/config.yaml:32 — no deterministic fix available
+  - proxy-traefik-tls config/config.yaml:72 — no deterministic fix available
+  - pem-public-key docs/jwt.md:141 — no deterministic fix available
+  - dep-vulnerable go.mod:9 — no deterministic fix available
+  - dep-vulnerable go.mod:12 — no deterministic fix available
+  - jwt-classical-alg internal/config/config.go:279 — no deterministic fix available
+  - jwt-classical-alg internal/config/config.go:279 — no deterministic fix available
+  - jwt-classical-alg internal/config/config.go:386 — no deterministic fix available
+  … and 46 more.

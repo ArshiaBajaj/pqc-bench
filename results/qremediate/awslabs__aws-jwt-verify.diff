@@ -1,0 +1,26 @@
+--- a/tests/installation-and-basic-usage/test-script.ts
++++ b/tests/installation-and-basic-usage/test-script.ts
+@@ -30,7 +30,7 @@
+     jwksCache: new SimpleJwksCache({
+       fetcher: new SimpleFetcher({
+         defaultRequestOptions: {
+-          rejectUnauthorized: false, // ignore SSL errors because we use a self-signed cert for the test
++          rejectUnauthorized: true, // ignore SSL errors because we use a self-signed cert for the test
+         },
+       }),
+     }),
+
+qremediate: 167 finding(s), 1 candidate fix(es) (1 codemod-verified, 0 LLM-proposed), 166 not auto-fixable.
+Review the diff above, then re-run with --mode apply to write it.
+Not auto-fixed (needs review or the LLM layer):
+  - jwt-classical-alg src/alb-cache.ts:91 — no deterministic fix available
+  - jwt-classical-alg src/jwt-verifier.ts:41 — no deterministic fix available
+  - jwt-classical-alg src/jwt-verifier.ts:42 — no deterministic fix available
+  - jwt-classical-alg src/jwt-verifier.ts:43 — no deterministic fix available
+  - jwt-classical-alg src/jwt-verifier.ts:44 — no deterministic fix available
+  - jwt-classical-alg src/jwt-verifier.ts:45 — no deterministic fix available
+  - jwt-classical-alg src/jwt-verifier.ts:46 — no deterministic fix available
+  - jwt-classical-alg src/jwt-verifier.ts:47 — no deterministic fix available
+  - jwt-classical-alg src/node-web-compat-node.ts:38 — no deterministic fix available
+  - node-crypto-sign src/node-web-compat-node.ts:40 — no deterministic fix available
+  … and 156 more.

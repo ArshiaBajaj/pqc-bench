@@ -1,0 +1,13 @@
+qremediate: 32 finding(s), 0 candidate fix(es) (0 codemod-verified, 0 LLM-proposed), 32 not auto-fixable.
+Not auto-fixed (needs review or the LLM layer):
+  - node-crypto-sign src/algorithm/index.ts:35 — no deterministic fix available
+  - node-crypto-sign src/algorithm/index.ts:41 — no deterministic fix available
+  - node-crypto-sign src/algorithm/index.ts:48 — no deterministic fix available
+  - node-crypto-sign src/algorithm/index.ts:54 — no deterministic fix available
+  - node-crypto-sign src/algorithm/index.ts:60 — no deterministic fix available
+  - node-crypto-sign-oneshot src/algorithm/index.ts:66 — no deterministic fix available
+  - node-crypto-sign src/algorithm/index.ts:100 — no deterministic fix available
+  - node-crypto-sign src/algorithm/index.ts:106 — no deterministic fix available
+  - node-crypto-sign src/algorithm/index.ts:112 — no deterministic fix available
+  - node-crypto-sign src/algorithm/index.ts:118 — no deterministic fix available
+  … and 22 more.

@@ -1,0 +1,13 @@
+qremediate: 12 finding(s), 0 candidate fix(es) (0 codemod-verified, 0 LLM-proposed), 12 not auto-fixable.
+Not auto-fixed (needs review or the LLM layer):
+  - jwt-classical-alg examples/oidc.py:91 — no deterministic fix available
+  - python-tls-reject examples/oidc.py:95 — no deterministic fix available
+  - python-tls-reject examples/oidc.py:99 — no deterministic fix available
+  - dep-vulnerable requirements.txt:1 — no deterministic fix available
+  - dep-vulnerable requirements.txt:1 — no deterministic fix available
+  - pem-pkcs8-private-key tests/test_asymmetric_crypto.py:10 — no deterministic fix available
+  - pem-public-key tests/test_asymmetric_crypto.py:42 — no deterministic fix available
+  - jwt-classical-alg tests/test_asymmetric_crypto.py:75 — no deterministic fix available
+  - jwt-classical-alg tests/test_config.py:227 — no deterministic fix available
+  - jwt-classical-alg tests/test_config.py:252 — no deterministic fix available
+  … and 2 more.

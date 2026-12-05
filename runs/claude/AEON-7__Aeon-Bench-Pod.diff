@@ -1,0 +1,265 @@
+diff --git a/mvp/aeon/app.py b/mvp/aeon/app.py
+index 0229dec..6002372 100644
+--- a/mvp/aeon/app.py
++++ b/mvp/aeon/app.py
+@@ -1674,11 +1674,14 @@ def well_known():
+         "name": "AEON Bench",
+         "site": "https://aeon-bench.com",
+         "version": "0.4",
+-        "alg": "ed25519",
++        "alg": attest.current_alg(),
+         "public_key": attest.public_key_b64(),
++        "pq_public_key": attest.pq_public_key_b64(),   # null until `python -m aeon.attest pq-keygen`
+         "build_hash": attest.build_hash(),
+         "attestation_endpoint": "/api/attestation",
+-        "verify": "GET /api/attestation?nonce=<random>; verify ed25519 sig over the canonical body with this public_key",
++        "verify": ("GET /api/attestation?nonce=<random>; verify the ed25519 `signature` with public_key "
++                   "and, when alg is ed25519+ml-dsa-65, ALSO the ML-DSA-65 `pq_signature` with "
++                   "pq_public_key, both over the canonical body without the two signature fields"),
+     }
+ 
+ 
+diff --git a/mvp/aeon/attest.py b/mvp/aeon/attest.py
+index b88b149..c2e7adc 100644
+--- a/mvp/aeon/attest.py
++++ b/mvp/aeon/attest.py
+@@ -41,8 +41,22 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import (
+     Ed25519PrivateKey, Ed25519PublicKey,
+ )
+ 
++# Post-quantum half of a hybrid signature (FIPS 204 ML-DSA-65). Optional at import time so an
++# older `cryptography` (< 46, or one built without OpenSSL >= 3.5) keeps working in classical mode.
++try:
++    from cryptography.hazmat.primitives.asymmetric.mldsa import MLDSA65PrivateKey, MLDSA65PublicKey
++    PQ_AVAILABLE = True
++except ImportError:                                 # pragma: no cover - depends on the install
++    MLDSA65PrivateKey = MLDSA65PublicKey = None
++    PQ_AVAILABLE = False
++
++ALG_CLASSICAL = "ed25519"
++ALG_HYBRID = "ed25519+ml-dsa-65"   # both signatures over the same canonical body; BOTH must verify
++
+ MVP_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ KEY_PATH = os.environ.get("AEON_KEY_PATH", os.path.join(MVP_DIR, ".aeon_attest_key.pem"))
++# The ML-DSA key is a SEPARATE file so adding it never rotates (re-anchors) the ed25519 key.
++PQ_KEY_PATH = os.environ.get("AEON_PQ_KEY_PATH", KEY_PATH + ".mldsa65.pem")
+ 
+ # The exact set of files whose bytes define "this build". Order-independent: we sort.
+ # (The suite corpus is part of the bench's identity, so it is included.)
+@@ -150,6 +164,62 @@ def create_key(*, force: bool = False) -> Ed25519PrivateKey:
+     return sk
+ 
+ 
++_pq_key_cache = None
++
++
++def _write_key_pem(path, sk) -> None:
++    passphrase = os.environ.get("AEON_KEY_PASS")
++    enc = (serialization.BestAvailableEncryption(passphrase.encode("utf-8"))
++           if passphrase else serialization.NoEncryption())
++    pem = sk.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, enc)
++    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)   # owner-only
++    with os.fdopen(fd, "wb") as f:
++        f.write(pem)
++
++
++def create_pq_key(*, force: bool = False):
++    """Mint the ML-DSA-65 half of the hybrid key (encrypted iff AEON_KEY_PASS is set).
++    Leaves the ed25519 key untouched, so existing verifiers that pinned it keep working."""
++    global _pq_key_cache
++    if not PQ_AVAILABLE:
++        raise SystemExit("ML-DSA needs cryptography >= 46 built against OpenSSL >= 3.5")
++    if os.path.exists(PQ_KEY_PATH) and not force:
++        raise SystemExit(f"refusing to overwrite existing ML-DSA key at {PQ_KEY_PATH}; "
++                         f"pass --force only for a deliberate rotation.")
++    sk = MLDSA65PrivateKey.generate()
++    _write_key_pem(PQ_KEY_PATH, sk)
++    _pq_key_cache = sk
++    return sk
++
++
++def _pq_key():
++    """The ML-DSA-65 key, or None when this deployment has not minted one yet (classical mode).
++    Like the ed25519 key it is never auto-generated in the request path."""
++    global _pq_key_cache
++    if _pq_key_cache is None and PQ_AVAILABLE and os.path.exists(PQ_KEY_PATH):
++        with open(PQ_KEY_PATH, "rb") as f:
++            data = f.read()
++        passphrase = os.environ.get("AEON_KEY_PASS")
++        key = serialization.load_pem_private_key(data, password=passphrase.encode("utf-8") if passphrase else None)
++        if not isinstance(key, MLDSA65PrivateKey):
++            raise RuntimeError(f"{PQ_KEY_PATH} is not an ML-DSA-65 key")
++        _pq_key_cache = key
++    return _pq_key_cache
++
++
++def hybrid_enabled() -> bool:
++    return _pq_key() is not None
++
++
++def pq_public_key_b64() -> str | None:
++    k = _pq_key()
++    return base64.b64encode(k.public_key().public_bytes_raw()).decode() if k else None
++
++
++def current_alg() -> str:
++    return ALG_HYBRID if hybrid_enabled() else ALG_CLASSICAL
++
++
+ def public_key_b64() -> str:
+     raw = _key().public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+     return base64.b64encode(raw).decode()
+@@ -159,6 +229,20 @@ def sign(data: bytes) -> str:
+     return base64.b64encode(_key().sign(data)).decode()
+ 
+ 
++def sign_pq(data: bytes) -> str:
++    return base64.b64encode(_pq_key().sign(data)).decode()
++
++
++def verify_pq(data: bytes, sig_b64: str, pub_b64: str) -> bool:
++    if not PQ_AVAILABLE:
++        return False
++    try:
++        MLDSA65PublicKey.from_public_bytes(base64.b64decode(pub_b64)).verify(base64.b64decode(sig_b64), data)
++        return True
++    except Exception:
++        return False
++
++
+ def verify(data: bytes, sig_b64: str, pub_b64: str) -> bool:
+     try:
+         pk = Ed25519PublicKey.from_public_bytes(base64.b64decode(pub_b64))
+@@ -186,25 +270,49 @@ def attestation(nonce: str | None = None) -> dict:
+         "v": 1,
+         "build_hash": build_hash(),
+         "public_key": public_key_b64(),
+-        "alg": "ed25519",
++        "alg": ALG_CLASSICAL,
+         "ts": round(time.time(), 3),
+         "nonce": nonce or secrets.token_hex(16),
+         "runtime": runtime_info(),
+     }
++    return _sign_body(body)
++
++
++def _sign_body(body: dict) -> dict:
++    """Classical deployments: one ed25519 signature (v1, unchanged). Hybrid deployments: the
++    body names BOTH public keys and alg=ed25519+ml-dsa-65, and carries both signatures over the
++    same canonical bytes, so neither key can be swapped without breaking the other signature."""
++    if hybrid_enabled():
++        body = {**body, "v": 2, "alg": ALG_HYBRID, "pq_public_key": pq_public_key_b64()}
++        data = _canon(body)
++        return {**body, "signature": sign(data), "pq_signature": sign_pq(data)}
+     return {**body, "signature": sign(_canon(body))}
+ 
+ 
+ def sign_manifest(manifest: dict) -> dict:
+     """Signed submission: attach build_hash + a signature over the canonical manifest."""
+-    m = {**manifest, "build_hash": build_hash(), "public_key": public_key_b64(), "alg": "ed25519"}
+-    return {**m, "signature": sign(_canon(m))}
++    m = {**manifest, "build_hash": build_hash(), "public_key": public_key_b64(), "alg": ALG_CLASSICAL}
++    return _sign_body(m)
+ 
+ 
+-def verify_manifest(signed: dict) -> bool:
++def verify_manifest(signed: dict, *, require_pq: bool = False) -> bool:
++    """Verify a signed body. Hybrid bodies need BOTH signatures. Classical (v1) bodies still
++    verify, so everything published before the migration stays checkable; a verifier that has
++    pinned our ML-DSA key must pass require_pq=True, otherwise an attacker who can forge only
++    ed25519 could strip the PQ fields and downgrade the statement to v1."""
+     s = dict(signed)
+     sig = s.pop("signature", None)
++    pq_sig = s.pop("pq_signature", None)
+     pub = s.get("public_key")
+-    return bool(sig and pub) and verify(_canon(s), sig, pub)
++    if not (sig and pub):
++        return False
++    data = _canon(s)
++    if s.get("alg") == ALG_HYBRID:
++        pq_pub = s.get("pq_public_key")
++        return bool(pq_sig and pq_pub) and verify(data, sig, pub) and verify_pq(data, pq_sig, pq_pub)
++    if require_pq or pq_sig is not None:
++        return False
++    return verify(data, sig, pub)
+ 
+ 
+ # ---- model identity attestation ----
+@@ -266,16 +374,24 @@ if __name__ == "__main__":
+     args = sys.argv[1:]
+     if args and args[0] == "keygen":
+         sk = create_key(force="--force" in args)
++        if PQ_AVAILABLE and not os.path.exists(PQ_KEY_PATH):
++            create_pq_key()
++            print(f"wrote ML-DSA-65 key: {PQ_KEY_PATH} (hybrid signing on)")
+         raw = sk.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+         enc = "encrypted (AEON_KEY_PASS)" if os.environ.get("AEON_KEY_PASS") else \
+             "PLAINTEXT — set AEON_KEY_PASS before keygen to encrypt at rest"
+         print(f"wrote signing key: {KEY_PATH} [{enc}]")
+         print(f"public_key={base64.b64encode(raw).decode()}")
+         print(f"build_hash={build_hash()}")
++    elif args and args[0] == "pq-keygen":
++        create_pq_key(force="--force" in args)
++        print(f"wrote ML-DSA-65 key: {PQ_KEY_PATH}; attestations are now {ALG_HYBRID}")
++        print(f"pq_public_key={pq_public_key_b64()}")
+     elif args and args[0] in ("-h", "--help", "help"):
+         print("usage: python -m aeon.attest [keygen [--force]]\n"
+               "  keygen          mint the ed25519 signing key (encrypted iff AEON_KEY_PASS set)\n"
+               "  keygen --force  rotate (overwrites — RE-ANCHORS the trust root)\n"
++              "  pq-keygen       add the ML-DSA-65 half (hybrid signing); ed25519 key untouched\n"
+               "  (no args)       print a live attestation statement")
+     else:
+         print(json.dumps(attestation(), indent=2))
+diff --git a/mvp/test_attest_hybrid.py b/mvp/test_attest_hybrid.py
+new file mode 100644
+index 0000000..0c1dc15
+--- /dev/null
++++ b/mvp/test_attest_hybrid.py
+@@ -0,0 +1,47 @@
++"""Hybrid (ed25519 + ML-DSA-65) attestation: round trips, legacy v1 still verifies, downgrade and
++tampering are rejected. Fully offline, throwaway keys in a temp dir."""
++import os, sys, tempfile, importlib
++tmp = tempfile.mkdtemp()
++os.environ["AEON_KEY_PATH"] = os.path.join(tmp, "k.pem")
++os.environ.pop("AEON_PQ_KEY_PATH", None)
++os.environ.pop("AEON_KEY_PASS", None)
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++from aeon import attest
++importlib.reload(attest)
++
++PASSED = 0
++def ok(c, m):
++    global PASSED
++    assert c, "FAIL: " + m
++    PASSED += 1
++    print("PASS:", m)
++
++attest.create_key()
++legacy = attest.sign_manifest({"run_id": "r1", "composite": 71.5})
++ok(legacy["alg"] == "ed25519" and "pq_signature" not in legacy, "without an ML-DSA key the output is unchanged v1 ed25519")
++ok(attest.verify_manifest(legacy), "v1 manifest verifies")
++ok(not attest.verify_manifest(legacy, require_pq=True), "a verifier that pinned a PQ key rejects a classical-only manifest")
++
++ed_pub_before = attest.public_key_b64()
++attest.create_pq_key()
++ok(attest.public_key_b64() == ed_pub_before, "adding the ML-DSA key does not rotate the ed25519 trust anchor")
++ok(attest.verify_manifest(legacy), "manifests signed before the migration still verify")
++
++h = attest.sign_manifest({"run_id": "r2", "composite": 80.0})
++ok(h["alg"] == "ed25519+ml-dsa-65" and h["v"] == 2, "hybrid manifest is tagged v2 ed25519+ml-dsa-65")
++ok(len(__import__("base64").b64decode(h["pq_signature"])) == 3309, "pq_signature is a 3,309-byte ML-DSA-65 signature")
++ok(attest.verify_manifest(h) and attest.verify_manifest(h, require_pq=True), "hybrid manifest verifies, including with require_pq")
++
++t = dict(h); t["composite"] = 99.9
++ok(not attest.verify_manifest(t), "tampered body fails")
++t = dict(h); t.pop("pq_signature")
++ok(not attest.verify_manifest(t), "hybrid body with the PQ signature stripped fails")
++t = {k: v for k, v in h.items() if k not in ("pq_signature", "pq_public_key")}; t["alg"] = "ed25519"; t["v"] = 1
++ok(not attest.verify_manifest(t), "downgrade (strip PQ fields, relabel v1) fails: the ed25519 sig covered the hybrid body")
++other = attest.MLDSA65PrivateKey.generate()
++t = dict(h); t["pq_public_key"] = __import__("base64").b64encode(other.public_key().public_bytes_raw()).decode()
++ok(not attest.verify_manifest(t), "swapping in a different ML-DSA public key fails")
++
++a = attest.attestation(nonce="abc123")
++ok(a["alg"] == "ed25519+ml-dsa-65" and attest.verify_manifest(a, require_pq=True), "live attestation statement is hybrid and verifies")
++print(f"\n{PASSED} checks passed")

@@ -1,0 +1,13 @@
+qremediate: 29 finding(s), 0 candidate fix(es) (0 codemod-verified, 0 LLM-proposed), 29 not auto-fixable.
+Not auto-fixed (needs review or the LLM layer):
+  - dep-vulnerable go.mod:11 — no deterministic fix available
+  - go-ecdsa lib/secure/cipher.go:137 — no deterministic fix available
+  - go-ed25519 lib/secure/cipher.go:171 — no deterministic fix available
+  - go-rsa-encrypt lib/secure/cipher.go:195 — no deterministic fix available
+  - go-rsa-decrypt lib/secure/cipher.go:246 — no deterministic fix available
+  - go-rsa-sign lib/secure/signer.go:164 — no deterministic fix available
+  - go-ed25519 lib/secure/signer.go:166 — no deterministic fix available
+  - go-ecdsa-verify lib/secure/signer.go:179 — no deterministic fix available
+  - go-rsa-verify lib/secure/signer.go:181 — no deterministic fix available
+  - go-ed25519-verify lib/secure/signer.go:183 — no deterministic fix available
+  … and 19 more.

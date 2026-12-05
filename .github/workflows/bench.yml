@@ -1,0 +1,65 @@
+# Runs each benchmark repo's own test suite on GitHub's disposable runners:
+# once on the original code (baseline) and once with each setup's patch applied.
+# Untrusted third-party code: no secrets, read-only token, nothing is pushed anywhere.
+name: PQC-Bench tests
+on:
+  workflow_dispatch:
+  push:
+    paths: ["runs/**", "ci/**", ".github/workflows/bench.yml"]
+permissions:
+  contents: read
+jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      repos: ${{ steps.m.outputs.repos }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: echo "repos=$(jq -c . ci/tests.json)" >> "$GITHUB_OUTPUT"
+  test:
+    needs: matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        item: ${{ fromJson(needs.matrix.outputs.repos) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: bench }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.24" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Baseline (original code)
+        env: { TEST_CMD: "${{ matrix.item.test }}" }
+        run: |
+          mkdir -p out
+          git init -q base && cd base
+          git fetch -q --depth 1 "https://github.com/${{ matrix.item.repo }}.git" "${{ matrix.item.commit }}" && git checkout -q FETCH_HEAD
+          git rev-parse HEAD > ../out/commit.txt
+          set +e; bash -c "$TEST_CMD" > ../out/baseline.log 2>&1; echo $? > ../out/baseline.exit
+          tail -5 ../out/baseline.log; echo "baseline exit $(cat ../out/baseline.exit)"
+      - name: Each setup's patch
+        env: { TEST_CMD: "${{ matrix.item.test }}" }
+        run: |
+          for patch in bench/runs/*/"${{ matrix.item.slug }}.diff"; do
+            [ -f "$patch" ] || continue
+            setup=$(basename "$(dirname "$patch")")
+            rm -rf "p_$setup"; git init -q "p_$setup"; cd "p_$setup"
+            git fetch -q --depth 1 "https://github.com/${{ matrix.item.repo }}.git" "${{ matrix.item.commit }}" && git checkout -q FETCH_HEAD
+            if git apply --whitespace=nowarn "../$patch"; then
+              set +e; bash -c "$TEST_CMD" > "../out/$setup.log" 2>&1; echo $? > "../out/$setup.exit"
+            else
+              echo "patch did not apply" > "../out/$setup.log"; echo 99 > "../out/$setup.exit"
+            fi
+            cd ..; echo "$setup exit $(cat out/$setup.exit)"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: logs-${{ matrix.item.slug }}
+          path: out/

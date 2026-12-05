@@ -1,0 +1,9 @@
+qremediate: 7 finding(s), 0 candidate fix(es) (0 codemod-verified, 0 LLM-proposed), 7 not auto-fixable.
+Not auto-fixed (needs review or the LLM layer):
+  - dep-vulnerable pyproject.toml:16 — no deterministic fix available
+  - python-eddsa src/technocore_human_signer/identity.py:24 — no deterministic fix available
+  - python-eddsa tests/test_cli.py:41 — no deterministic fix available
+  - python-eddsa tests/test_protocol.py:17 — no deterministic fix available
+  - python-eddsa tests/test_receipt.py:25 — no deterministic fix available
+  - python-eddsa tests/test_transport.py:39 — no deterministic fix available
+  - python-eddsa tests/test_transport.py:75 — no deterministic fix available

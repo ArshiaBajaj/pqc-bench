@@ -1,0 +1,13 @@
+qremediate: 81 finding(s), 0 candidate fix(es) (0 codemod-verified, 0 LLM-proposed), 81 not auto-fixable.
+Not auto-fixed (needs review or the LLM layer):
+  - node-rsa examples/ai-integrations/assistant.mjs:7 — no deterministic fix available
+  - node-rsa examples/ai-integrations/assistant.mjs:11 — no deterministic fix available
+  - node-rsa examples/ai-integrations/assistant.mjs:15 — no deterministic fix available
+  - node-rsa examples/ai-integrations/assistant.mjs:19 — no deterministic fix available
+  - node-rsa examples/ai-integrations/memory-demo.mjs:4 — no deterministic fix available
+  - node-rsa examples/ai-integrations/memory.mjs:30 — no deterministic fix available
+  - node-rsa examples/ai-integrations/message-demo.mjs:4 — no deterministic fix available
+  - node-rsa examples/ai-integrations/tests/integrations.test.mjs:11 — no deterministic fix available
+  - node-rsa examples/node-basic.js:9 — no deterministic fix available
+  - node-crypto-keygen src/functions/createPrivateAndPublicKeys.ts:20 — no deterministic fix available
+  … and 71 more.

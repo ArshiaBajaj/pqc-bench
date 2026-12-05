@@ -1,0 +1,10 @@
+qremediate: 8 finding(s), 0 candidate fix(es) (0 codemod-verified, 0 LLM-proposed), 8 not auto-fixable.
+Not auto-fixed (needs review or the LLM layer):
+  - go-x509-parse helpers_test.go:18 — no deterministic fix available
+  - go-ecdsa testcerts.go:421 — no deterministic fix available
+  - go-x509-parse testcerts.go:427 — no deterministic fix available
+  - go-ecdsa testcerts.go:441 — no deterministic fix available
+  - go-x509-parse testcerts.go:446 — no deterministic fix available
+  - go-x509-parse testcerts.go:456 — no deterministic fix available
+  - go-x509-parse testcerts_test.go:617 — no deterministic fix available
+  - go-x509-parse testcerts_test.go:637 — no deterministic fix available

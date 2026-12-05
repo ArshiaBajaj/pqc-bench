@@ -1,0 +1,13 @@
+qremediate: 17 finding(s), 0 candidate fix(es) (0 codemod-verified, 0 LLM-proposed), 17 not auto-fixable.
+Not auto-fixed (needs review or the LLM layer):
+  - dep-vulnerable go.mod:12 — no deterministic fix available
+  - pem-openssh-private-key ssh_test.go:23 — no deterministic fix available
+  - ssh-public-key ssh_test.go:33 — no deterministic fix available
+  - pem-openssh-private-key ssh_test.go:37 — no deterministic fix available
+  - ssh-public-key ssh_test.go:51 — no deterministic fix available
+  - ssh-public-key ssh_test.go:53 — no deterministic fix available
+  - ssh-public-key ssh_test.go:55 — no deterministic fix available
+  - ssh-public-key ssh_test.go:59 — no deterministic fix available
+  - ssh-public-key ssh_test.go:60 — no deterministic fix available
+  - ssh-public-key ssh_test.go:61 — no deterministic fix available
+  … and 7 more.

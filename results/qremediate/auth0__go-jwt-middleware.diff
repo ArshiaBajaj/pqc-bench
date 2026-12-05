@@ -1,0 +1,13 @@
+qremediate: 155 finding(s), 0 candidate fix(es) (0 codemod-verified, 0 LLM-proposed), 155 not auto-fixable.
+Not auto-fixed (needs review or the LLM layer):
+  - dep-vulnerable examples/echo-example/go.mod:14 — no deterministic fix available
+  - dep-vulnerable examples/echo-example/go.mod:31 — no deterministic fix available
+  - dep-vulnerable examples/gin-example/go.mod:18 — no deterministic fix available
+  - dep-vulnerable examples/gin-example/go.mod:49 — no deterministic fix available
+  - dep-vulnerable examples/grpc-example/go.mod:7 — no deterministic fix available
+  - dep-vulnerable examples/grpc-example/go.mod:14 — no deterministic fix available
+  - dep-vulnerable examples/grpc-example/go.mod:26 — no deterministic fix available
+  - dep-vulnerable examples/http-dpop-disabled/go.mod:14 — no deterministic fix available
+  - dep-vulnerable examples/http-dpop-disabled/go.mod:25 — no deterministic fix available
+  - go-ecdsa examples/http-dpop-disabled/main_integration_test.go:101 — no deterministic fix available
+  … and 145 more.
