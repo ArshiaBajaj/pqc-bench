@@ -76,7 +76,7 @@
   "slug": "AEON-7__Aeon-Bench-Pod",
   "lang": "python",
   "tier": "own-both-ends",
-  "test": "cd mvp && pip install cryptography>=46 && for t in test_retry_no_answer.py test_resume_submit.py test_endpoint_attest.py test_attest_hybrid.py; do if [ -f $t ]; then echo \"== $t\"; python $t || exit 1; fi; done",
+  "test": "cd mvp && pip install 'cryptography>=46' Pillow && rc=0; for t in test_retry_no_answer.py test_resume_submit.py test_endpoint_attest.py test_attest_hybrid.py; do if [ -f $t ]; then echo \"== $t\"; python $t || { echo \"FAILED $t\"; rc=1; }; fi; done; exit $rc",
   "commit": "20e87a05004e7d97013c80270747c2df79445a8e"
  },
  {
