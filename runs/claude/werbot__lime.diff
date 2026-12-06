@@ -6,7 +6,7 @@ index f76980f..1c4182e 100644
  module github.com/werbot/lime
  
 -go 1.25
-+go 1.26
++go 1.27
  
  require (
  	github.com/go-ozzo/ozzo-validation v3.6.0+incompatible
