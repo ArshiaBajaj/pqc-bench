@@ -68,6 +68,9 @@ jobs:
             for f in out/*.exit; do s=$(basename "$f" .exit); [ "$s" = baseline ] || row="$row · $s=$(cat "$f")"; done
             echo "RESULT $row |"
             echo "<details><summary>baseline log tail</summary>"; echo; echo '```'; tail -n 25 out/baseline.log 2>/dev/null; echo '```'; echo "</details>"
+            echo "<details><summary>error lines (all logs)</summary>"; echo; echo '```'
+            grep -hE '\.go:[0-9]+:|\.py:[0-9]+|Error:|error:|FAILED|--- FAIL|requires go' out/*.log 2>/dev/null | head -n 40
+            echo '```'; echo "</details>"
             for f in out/*.log; do s=$(basename "$f" .log); [ "$s" = baseline ] && continue
               echo "<details><summary>$s log tail</summary>"; echo; echo '```'; tail -n 25 "$f"; echo '```'; echo "</details>"; done
           } >> "$GITHUB_STEP_SUMMARY"
